@@ -36,8 +36,10 @@ export default function ForgotPassword() {
       setInfoMessage(`Verification code sent to ${email}.`);
       setStep(2);
     } catch (err) {
-      console.error(err);
-      setError(err.response?.data?.error || err.response?.data?.message || 'Failed to send verification code. Check your email address.');
+      console.error('OTP Send Error:', err);
+      const backendError = err.response?.data?.error || err.response?.data?.message;
+      setError(backendError || err.message || 'Failed to send verification code. Check your email address.');
+      setIsLoading(false);
     } finally {
       setIsLoading(false);
     }

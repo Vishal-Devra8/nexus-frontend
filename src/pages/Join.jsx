@@ -40,9 +40,12 @@ export default function Join({ setIsAppLoading }) {
       setInfoMessage(`Verification code sent to ${email}. Please enter it below.`);
       setStep(2);
     } catch (err) {
-      console.error(err);
-      const errorMsg = err.response?.data?.error || err.response?.data?.message || 'Failed to send verification code. Please check your inputs.';
+      console.error('OTP Send Error:', err);
+      // Capture specific error message from the backend JSON response
+      const backendError = err.response?.data?.error || err.response?.data?.message;
+      const errorMsg = backendError || err.message || 'Failed to send verification code. Please check your inputs.';
       setError(errorMsg);
+      setIsLoading(false);
     } finally {
       setIsLoading(false);
     }
