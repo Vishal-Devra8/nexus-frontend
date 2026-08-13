@@ -32,103 +32,85 @@ export default function Tournaments() {
     );
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', width: '100%' }}>
+        <div className="nexus-tournaments-container">
 
             {/* 1. TOP PROMO BANNER CAROUSEL */}
-            <div style={{ position: 'relative', width: '100%', height: '220px', borderRadius: '12px', overflow: 'hidden', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}>
+            <div className="nexus-casino-carousel">
                 <img
                     src={promoBanners[bannerIdx]}
                     alt="Tournament Offer"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
-                <button onClick={prevBanner} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.5)', color: '#fff', borderRadius: '50%', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', border: 'none' }}>
+                <button onClick={prevBanner} className="nexus-casino-carousel-arrow left">
                     <ChevronLeft size={20} />
                 </button>
-                <button onClick={nextBanner} style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.5)', color: '#fff', borderRadius: '50%', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', border: 'none' }}>
+                <button onClick={nextBanner} className="nexus-casino-carousel-arrow right">
                     <ChevronRight size={20} />
                 </button>
             </div>
 
             {/* 2. TOURNAMENT TABS */}
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', borderBottom: '1px solid #e6e6e6', paddingBottom: '12px' }}>
-                {tabs.map((tab) => (
-                    <button
-                        key={tab}
-                        onClick={() => setActiveTab(tab)}
-                        style={{
-                            padding: '8px 24px',
-                            borderRadius: '20px',
-                            backgroundColor: activeTab === tab ? 'var(--emw--color-primary, #031A9A)' : 'transparent',
-                            color: activeTab === tab ? '#ffffff' : 'var(--emw--color-primary, #031A9A)',
-                            fontSize: '12px',
-                            fontWeight: '900',
-                            border: activeTab === tab ? 'none' : '1px solid var(--emw--color-primary, #031A9A)',
-                            cursor: 'pointer',
-                            transition: 'all 0.2s',
-                            textTransform: 'uppercase'
-                        }}
-                    >
-                        {tab}
-                    </button>
-                ))}
+            <div className="nexus-tournaments-tabs">
+                {tabs.map((tab) => {
+                    const isActive = activeTab === tab;
+                    return (
+                        <button
+                            key={tab}
+                            onClick={() => setActiveTab(tab)}
+                            className={`nexus-tournament-tab-btn ${isActive ? 'active' : ''}`}
+                        >
+                            {tab}
+                        </button>
+                    );
+                })}
             </div>
 
             {/* 3. TOURNAMENTS LIST / EMPTY STATE */}
             <div style={{ minHeight: '150px' }}>
                 {displayedTournaments.length > 0 ? (
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                    <div className="nexus-tournaments-list">
                         {displayedTournaments.map((t) => (
-                            <div key={t.id} style={{
-                                backgroundColor: '#ffffff',
-                                borderRadius: '8px',
-                                border: '1px solid var(--emw--color-gray-100, #e6e6e6)',
-                                padding: '16px',
-                                display: 'flex',
-                                justifyContent: 'space-between',
-                                alignItems: 'center',
-                                boxShadow: '0 2px 5px rgba(0,0,0,0.05)'
-                            }}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                                    <div style={{ backgroundColor: '#f0f4ff', padding: '12px', borderRadius: '50%', color: 'var(--emw--color-primary, #031A9A)' }}>
+                            <div key={t.id} className="nexus-tournament-card">
+                                <div className="left-block">
+                                    <div className="icon-wrapper">
                                         <Trophy size={24} />
                                     </div>
-                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                                        <span style={{ fontWeight: '900', fontSize: '14px', color: 'var(--emw--color-black, #000000)' }}>{t.name}</span>
-                                        <span style={{ fontSize: '11px', color: '#828282' }}>Prize Pool: <strong style={{ color: '#48952a' }}>{t.pool}</strong> | {t.end}</span>
+                                    <div className="details">
+                                        <span className="name">{t.name}</span>
+                                        <span className="meta">Prize Pool: <strong>{t.pool}</strong> | {t.end}</span>
                                     </div>
                                 </div>
-                                <div style={{ display: 'flex', gap: '8px' }}>
-                                    <button style={{ backgroundColor: '#ffffff', color: 'var(--emw--color-primary, #031A9A)', border: '1px solid var(--emw--color-primary, #031A9A)', borderRadius: '4px', padding: '8px 16px', fontSize: '11px', fontWeight: '900', cursor: 'pointer', textTransform: 'uppercase' }}>Leaderboard</button>
-                                    <button style={{ backgroundColor: 'var(--emw--color-secondary, #FF2925)', color: '#ffffff', border: 'none', borderRadius: '4px', padding: '8px 24px', fontSize: '11px', fontWeight: '900', cursor: 'pointer', textTransform: 'uppercase' }}>Join</button>
+                                <div className="btn-group">
+                                    <button className="nexus-btn nexus-btn-outline" style={{ padding: '8px 16px', fontSize: '11px' }}>Leaderboard</button>
+                                    <button className="nexus-btn nexus-btn-cyan" style={{ padding: '8px 24px', fontSize: '11px' }}>Join</button>
                                 </div>
                             </div>
                         ))}
                     </div>
                 ) : (
-                    <div style={{ textAlign: 'center', color: 'var(--emw--color-primary, #031A9A)', fontSize: '14px', fontWeight: '900', marginTop: '40px', padding: '40px', backgroundColor: '#ffffff', borderRadius: '8px', border: '1px solid #e6e6e6' }}>
+                    <div className="nexus-tournaments-empty">
                         No tournaments found
                     </div>
                 )}
             </div>
 
             {/* 4. SEO / FAQ TEXT CONTENT */}
-            <div style={{ backgroundColor: '#ffffff', borderRadius: '12px', padding: '28px', border: '1px solid #e6e6e6', color: '#2C3136', lineHeight: '1.7', fontSize: '13px', marginTop: '20px' }}>
-                <h2 style={{ fontSize: '20px', fontWeight: '900', color: 'var(--emw--color-primary, #031A9A)', marginBottom: '12px' }}>
+            <div className="nexus-casino-seo" style={{ marginTop: '20px' }}>
+                <h2>
                     Play Casino Tournaments
                 </h2>
-                <p style={{ marginBottom: '16px', color: '#636363' }}>
+                <p style={{ marginBottom: '16px', color: 'var(--text-muted)' }}>
                     If you’re looking for a different way to enjoy casino games, you’ll find that when you play casino tournaments at BetTOM, the experience becomes more about competition and consistency. At BetTOM, players can play casino tournaments in a structured way, where your results are measured against others rather than just your own balance.
                 </p>
-                <h3 style={{ fontSize: '15px', fontWeight: '800', color: '#000000', marginBottom: '8px' }}>
+                <h3>
                     What Are Online Slot Tournaments?
                 </h3>
-                <p style={{ marginBottom: '16px', color: '#636363' }}>
+                <p style={{ marginBottom: '16px', color: 'var(--text-muted)' }}>
                     Online slot tournaments take the familiar format of slot play and add a competitive twist. Instead of playing solely for your own balance, you’re working to climb a leaderboard by earning points during a set period or within a fixed number of spins.
                 </p>
-                <h3 style={{ fontSize: '15px', fontWeight: '800', color: '#000000', marginBottom: '8px' }}>
+                <h3>
                     How to Play Casino Tournaments at Bettom
                 </h3>
-                <p style={{ color: '#636363' }}>
+                <p style={{ color: 'var(--text-muted)' }}>
                     Getting started at BetTOM is straightforward. After registering, you’ll need to opt in to an available tournament. Once joined, you’ll either receive a set number of spins or use your own balance, depending on the event type and the specific tournament rules in place. As you spin or place bets, points are tracked automatically.
                 </p>
             </div>

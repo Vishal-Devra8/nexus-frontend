@@ -7,7 +7,9 @@ export default function Betslip({
   onPlaceBet,
   user,
   userBets,
-  onLoginPrompt
+  onLoginPrompt,
+  isMobileOpen,
+  onCloseMobile
 }) {
   const [activeTab, setActiveTab] = useState('slip'); // 'slip' or 'mybets'
   const [stake, setStake] = useState('');
@@ -69,43 +71,35 @@ export default function Betslip({
   };
 
   const formatFractionalOdds = () => {
-    // Return formatted total odds as fraction or decimal. We show decimal here for clarity, or combine
     return totalOdds.toFixed(2);
   };
 
   return (
-    <aside className="right-sidebar">
+    <aside className={`right-sidebar nexus-betslip-container ${isMobileOpen ? 'mobile-open' : ''}`}>
+      {/* Mobile close bar */}
+      <div className="nexus-betslip-mobile-header">
+        <span className="nexus-betslip-mobile-title">Betslip</span>
+        <button 
+          type="button" 
+          className="nexus-betslip-mobile-close" 
+          onClick={onCloseMobile}
+          aria-label="Close betslip"
+        >
+          &times;
+        </button>
+      </div>
+
       {/* Sidebar Tabs */}
-      <div style={{ display: 'flex', borderBottom: '2px solid var(--emw--color-background)' }}>
+      <div className="nexus-betslip-tabs">
         <button
           onClick={() => setActiveTab('slip')}
-          style={{
-            flex: 1,
-            padding: '12px 0',
-            fontSize: '12px',
-            fontWeight: '700',
-            textAlign: 'center',
-            textTransform: 'uppercase',
-            backgroundColor: activeTab === 'slip' ? 'var(--emw--color-primary)' : '#ffffff',
-            color: activeTab === 'slip' ? '#ffffff' : 'var(--emw--color-gray-300)',
-            transition: 'all 0.2s'
-          }}
+          className={`nexus-betslip-tab-btn ${activeTab === 'slip' ? 'active' : ''}`}
         >
           Betslip ({selections.length})
         </button>
         <button
           onClick={() => setActiveTab('mybets')}
-          style={{
-            flex: 1,
-            padding: '12px 0',
-            fontSize: '12px',
-            fontWeight: '700',
-            textAlign: 'center',
-            textTransform: 'uppercase',
-            backgroundColor: activeTab === 'mybets' ? 'var(--emw--color-primary)' : '#ffffff',
-            color: activeTab === 'mybets' ? '#ffffff' : 'var(--emw--color-gray-300)',
-            transition: 'all 0.2s'
-          }}
+          className={`nexus-betslip-tab-btn ${activeTab === 'mybets' ? 'active' : ''}`}
         >
           My Bets ({userBets.length})
         </button>
@@ -113,87 +107,49 @@ export default function Betslip({
 
       {/* Tab: Betslip Content */}
       {activeTab === 'slip' && (
-        <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        <div className="nexus-betslip-content">
           {betSuccess && (
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              backgroundColor: 'rgba(35,176,78,0.15)',
-              border: '1px solid #23b04e',
-              color: '#23b04e',
-              borderRadius: '4px',
-              padding: '8px 12px',
-              fontSize: '12px'
-            }}>
+            <div className="nexus-alert nexus-alert-success">
               <CheckCircle2 size={14} />
               {betSuccess}
             </div>
           )}
 
           {betError && (
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              backgroundColor: 'rgba(255,41,37,0.15)',
-              border: '1px solid #FF2925',
-              color: '#FF2925',
-              borderRadius: '4px',
-              padding: '8px 12px',
-              fontSize: '12px'
-            }}>
+            <div className="nexus-alert nexus-alert-error">
               <AlertCircle size={14} />
               {betError}
             </div>
           )}
 
           {selections.length === 0 ? (
-            <div style={{
-              textAlign: 'center',
-              padding: '30px 10px',
-              fontSize: '12px',
-              color: 'var(--emw--color-gray-150)',
-              lineHeight: '1.6'
-            }}>
+            <div className="nexus-betslip-empty">
               <strong>Betslip is empty.</strong><br />
-              To place a bet, login or register and click on any odds.
+              To place a bet, select odds from any match.
             </div>
           ) : (
-            <form onSubmit={handlePlaceBetSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            <form onSubmit={handlePlaceBetSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               {/* Selections List */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div className="nexus-flex-col" style={{ gap: '10px' }}>
                 {selections.map((sel) => (
                   <div 
                     key={`${sel.matchId}-${sel.marketType}`}
-                    style={{
-                      border: '1px solid var(--emw--color-gray-100)',
-                      borderRadius: '4px',
-                      padding: '10px',
-                      backgroundColor: 'rgba(2,9,49,0.02)',
-                      position: 'relative'
-                    }}
+                    className="nexus-betslip-item"
                   >
                     <button
                       type="button"
                       onClick={() => onSelectionRemove(sel.matchId, sel.marketType)}
-                      style={{
-                        position: 'absolute',
-                        top: '8px',
-                        right: '8px',
-                        color: 'var(--emw--color-gray-150)',
-                        cursor: 'pointer'
-                      }}
+                      className="nexus-betslip-item-remove"
                     >
                       <Trash2 size={14} />
                     </button>
-                    <div style={{ fontSize: '10px', color: 'var(--emw--color-gray-150)', textTransform: 'uppercase', fontWeight: '700' }}>
+                    <div className="nexus-betslip-item-meta">
                       {sel.sport} - {sel.marketType.toUpperCase()}
                     </div>
-                    <div style={{ fontSize: '12px', fontWeight: '700', paddingRight: '20px', marginTop: '2px' }}>
-                      {sel.selectionName} @ <span style={{ color: 'var(--emw--color-primary)' }}>{sel.odds}</span>
+                    <div className="nexus-betslip-item-odds">
+                      {sel.selectionName} @ <span>{sel.odds}</span>
                     </div>
-                    <div style={{ fontSize: '11px', color: 'var(--emw--color-gray-300)', marginTop: '2px' }}>
+                    <div className="nexus-betslip-item-teams">
                       {sel.homeTeam} vs {sel.awayTeam}
                     </div>
                   </div>
@@ -201,24 +157,16 @@ export default function Betslip({
               </div>
 
               {/* Accumulator Details */}
-              <div style={{
-                backgroundColor: 'var(--emw--color-gray-50)',
-                padding: '10px',
-                borderRadius: '4px',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                border: '1px solid var(--emw--color-gray-100)'
-              }}>
-                <span style={{ fontSize: '11px', fontWeight: '700' }}>Total Odds:</span>
-                <span style={{ fontSize: '14px', fontWeight: '900', color: 'var(--emw--color-primary)' }}>
+              <div className="nexus-betslip-accumulator">
+                <span>Total Odds:</span>
+                <span>
                   {formatFractionalOdds()}
                 </span>
               </div>
 
               {/* Stake input & Quick stakes */}
               <div>
-                <label style={{ fontSize: '11px', fontWeight: '700', display: 'block', marginBottom: '4px' }}>Stake (£)</label>
+                <label className="nexus-modal-label" style={{ color: 'var(--text-main)', marginBottom: '6px' }}>Stake (£)</label>
                 <div style={{ display: 'flex', gap: '6px' }}>
                   <input
                     type="number"
@@ -226,47 +174,26 @@ export default function Betslip({
                     placeholder="0.00"
                     value={stake}
                     onChange={(e) => setStake(e.target.value)}
-                    style={{
-                      flex: 1,
-                      padding: '8px 12px',
-                      border: '1px solid var(--emw--color-gray-100)',
-                      borderRadius: '4px',
-                      fontSize: '14px',
-                      outline: 'none'
-                    }}
+                    className="nexus-input nexus-input-cyan"
                   />
                   <button
                     type="button"
                     onClick={() => setStake('')}
-                    style={{
-                      background: 'var(--emw--color-background)',
-                      padding: '8px 12px',
-                      borderRadius: '4px',
-                      fontSize: '11px',
-                      fontWeight: '700'
-                    }}
+                    className="nexus-btn nexus-btn-outline"
+                    style={{ padding: '8px 16px', fontSize: '11px' }}
                   >
                     Clear
                   </button>
                 </div>
 
                 {/* Quick stake buttons */}
-                <div style={{ display: 'flex', gap: '4px', marginTop: '6px', flexWrap: 'wrap' }}>
+                <div className="nexus-betslip-quick-stake-grid">
                   {[5, 10, 25, 50, 100].map((val) => (
                     <button
                       key={val}
                       type="button"
                       onClick={() => handleQuickStake(val)}
-                      style={{
-                        flex: 1,
-                        background: 'rgba(3, 26, 154, 0.05)',
-                        border: '1px solid rgba(3, 26, 154, 0.1)',
-                        padding: '4px 0',
-                        fontSize: '10px',
-                        fontWeight: '700',
-                        borderRadius: '4px',
-                        color: 'var(--emw--color-primary)'
-                      }}
+                      className="nexus-betslip-quick-stake-btn"
                     >
                       +£{val}
                     </button>
@@ -275,25 +202,15 @@ export default function Betslip({
               </div>
 
               {/* Return display & Place button */}
-              <div style={{ marginTop: '4px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', marginBottom: '8px' }}>
+              <div className="nexus-betslip-financials">
+                <div className="nexus-betslip-return-row">
                   <span>Potential Return:</span>
-                  <span style={{ fontWeight: '900', color: 'var(--emw--color-secondary)' }}>£{potentialReturn}</span>
+                  <span className="nexus-betslip-return-amount">£{potentialReturn}</span>
                 </div>
                 <button
                   type="submit"
-                  style={{
-                    width: '100%',
-                    backgroundColor: 'var(--emw--color-secondary)',
-                    color: '#ffffff',
-                    padding: '12px 0',
-                    borderRadius: '4px',
-                    fontWeight: '700',
-                    textTransform: 'uppercase',
-                    fontSize: '13px',
-                    textAlign: 'center',
-                    boxShadow: '0 2px 5px rgba(255,41,37,0.3)'
-                  }}
+                  className="nexus-btn nexus-btn-cyan"
+                  style={{ width: '100%', padding: '14px 0' }}
                 >
                   {user ? 'Place Bet' : 'Login & Place Bet'}
                 </button>
@@ -305,63 +222,39 @@ export default function Betslip({
 
       {/* Tab: My Bets Content */}
       {activeTab === 'mybets' && (
-        <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+        <div className="nexus-betslip-content" style={{ gap: '12px' }}>
           {!user ? (
-            <div style={{
-              textAlign: 'center',
-              padding: '20px 10px',
-              fontSize: '12px',
-              color: 'var(--emw--color-gray-150)'
-            }}>
-              Please <button onClick={onLoginPrompt} style={{ color: 'var(--emw--color-primary)', fontWeight: '700', textDecoration: 'underline' }}>Login</button> to view your betting history.
+            <div className="nexus-betslip-empty">
+              Please <button onClick={onLoginPrompt} style={{ background: 'transparent', border: 'none', padding: 0, color: 'var(--accent-cyan)', fontWeight: '800', textDecoration: 'underline', cursor: 'pointer' }}>Login</button> to view your betting history.
             </div>
           ) : userBets.length === 0 ? (
-            <div style={{
-              textAlign: 'center',
-              padding: '20px 10px',
-              fontSize: '12px',
-              color: 'var(--emw--color-gray-150)'
-            }}>
+            <div className="nexus-betslip-empty">
               You have no placed bets yet.
             </div>
           ) : (
             userBets.map((bet) => (
               <div
                 key={bet._id}
-                style={{
-                  border: '1px solid var(--emw--color-gray-100)',
-                  borderRadius: '4px',
-                  padding: '12px',
-                  backgroundColor: '#ffffff',
-                  boxShadow: '0 1px 2px rgba(0,0,0,0.03)'
-                }}
+                className="nexus-betslip-history-item"
               >
                 {/* Bet Metadata Header */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--emw--color-background)', paddingBottom: '6px', marginBottom: '6px' }}>
-                  <span style={{ fontSize: '9px', color: 'var(--emw--color-gray-150)' }}>
+                <div className="nexus-betslip-history-header">
+                  <span className="nexus-betslip-history-time">
                     {new Date(bet.placedAt).toLocaleDateString()} {new Date(bet.placedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   </span>
-                  <span style={{
-                    fontSize: '9px',
-                    fontWeight: '700',
-                    textTransform: 'uppercase',
-                    padding: '2px 6px',
-                    borderRadius: '3px',
-                    color: bet.status === 'Won' ? '#23b04e' : (bet.status === 'Lost' ? '#FF2925' : '#e98b11'),
-                    backgroundColor: bet.status === 'Won' ? 'rgba(35,176,78,0.1)' : (bet.status === 'Lost' ? 'rgba(255,41,37,0.1)' : 'rgba(233,139,17,0.1)')
-                  }}>
+                  <span className={`nexus-betslip-history-status ${bet.status.toLowerCase()}`}>
                     {bet.status}
                   </span>
                 </div>
 
                 {/* Bet Selections */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <div className="nexus-betslip-history-list">
                   {bet.selections.map((sel, idx) => (
-                    <div key={idx} style={{ fontSize: '11px' }}>
-                      <div style={{ fontWeight: '700' }}>
-                        {sel.selectionName} @ {sel.odds}
+                    <div key={idx} className="nexus-betslip-history-selection">
+                      <div className="nexus-betslip-history-selection-title">
+                        {sel.selectionName} @ <span>{sel.odds}</span>
                       </div>
-                      <div style={{ color: 'var(--emw--color-gray-300)', fontSize: '10px' }}>
+                      <div className="nexus-betslip-history-selection-desc">
                         {sel.homeTeam} vs {sel.awayTeam}
                       </div>
                     </div>
@@ -369,16 +262,9 @@ export default function Betslip({
                 </div>
 
                 {/* Bet Financial Footer */}
-                <div style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  marginTop: '8px',
-                  paddingTop: '6px',
-                  borderTop: '1px solid var(--emw--color-background)',
-                  fontSize: '11px'
-                }}>
+                <div className="nexus-betslip-history-financials">
                   <div>Stake: <strong>£{bet.stake.toFixed(2)}</strong></div>
-                  <div>Return: <strong style={{ color: 'var(--emw--color-secondary)' }}>£{bet.potentialReturn.toFixed(2)}</strong></div>
+                  <div>Return: <strong className="accent">£{bet.potentialReturn.toFixed(2)}</strong></div>
                 </div>
               </div>
             ))

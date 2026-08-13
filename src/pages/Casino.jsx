@@ -75,44 +75,31 @@ export default function Casino() {
     const prevBanner = () => setBannerIdx((prev) => (prev - 1 + promoBanners.length) % promoBanners.length);
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', width: '100%' }}>
+        <div className="nexus-casino-container">
 
             {/* 1. TOP PROMO BANNER CAROUSEL */}
-            <div style={{ position: 'relative', width: '100%', height: '220px', borderRadius: '12px', overflow: 'hidden', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}>
+            <div className="nexus-casino-carousel">
                 <img
                     src={promoBanners[bannerIdx]}
                     alt="Casino Offer"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
-                <button onClick={prevBanner} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.5)', color: '#fff', borderRadius: '50%', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
+                <button onClick={prevBanner} className="nexus-casino-carousel-arrow left">
                     <ChevronLeft size={20} />
                 </button>
-                <button onClick={nextBanner} style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.5)', color: '#fff', borderRadius: '50%', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
+                <button onClick={nextBanner} className="nexus-casino-carousel-arrow right">
                     <ChevronRight size={20} />
                 </button>
             </div>
 
             {/* 2. CATEGORIES FILTER BAR */}
-            <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', scrollbarWidth: 'none', paddingBottom: '4px' }}>
+            <div className="nexus-casino-categories">
                 {categoriesData.map((cat) => {
                     const isActive = activeCategory === cat.id;
                     return (
                         <button
                             key={cat.id}
                             onClick={() => setActiveCategory(cat.id)}
-                            style={{
-                                padding: '8px 16px',
-                                borderRadius: '20px',
-                                backgroundColor: isActive ? 'var(--emw--color-secondary, #FF2925)' : '#ffffff',
-                                color: isActive ? '#ffffff' : 'var(--emw--color-primary, #031A9A)',
-                                fontSize: '11px',
-                                fontWeight: '900',
-                                border: '1px solid var(--emw--color-gray-100, #e6e6e6)',
-                                whiteSpace: 'nowrap',
-                                cursor: 'pointer',
-                                transition: 'all 0.2s',
-                                flexShrink: 0
-                            }}
+                            className={`nexus-casino-category-btn ${isActive ? 'active' : ''}`}
                         >
                             {cat.label} {cat.count && <span style={{ opacity: 0.8, fontSize: '10px' }}>({cat.count})</span>}
                         </button>
@@ -121,18 +108,17 @@ export default function Casino() {
             </div>
 
             {/* 3. SEARCH & RANDOM GAME BAR */}
-            <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-                <div style={{ flex: 1, position: 'relative', display: 'flex', alignItems: 'center', backgroundColor: '#ffffff', borderRadius: '8px', padding: '10px 16px', border: '1px solid #e6e6e6' }}>
-                    <Search size={16} style={{ color: '#828282', marginRight: '10px' }} />
+            <div className="nexus-casino-search-bar">
+                <div className="nexus-search-input-wrapper">
+                    <Search size={16} className="icon" />
                     <input
                         type="text"
                         placeholder="Search for Games"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        style={{ border: 'none', outline: 'none', width: '100%', fontSize: '13px', color: '#2C3136' }}
                     />
                 </div>
-                <button style={{ backgroundColor: 'var(--emw--color-primary, #031A9A)', color: '#ffffff', border: 'none', borderRadius: '8px', padding: '10px 20px', fontSize: '12px', fontWeight: '900', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', boxShadow: '0 2px 6px rgba(3,26,154,0.3)' }}>
+                <button className="nexus-btn nexus-btn-cyan nexus-casino-random-btn">
                     <Shuffle size={14} /> PLAY A RANDOM GAME
                 </button>
             </div>
@@ -143,17 +129,17 @@ export default function Casino() {
             <GameSection title="Monopoly" count={7} games={monopolyGames} />
 
             {/* 5. SEO / FAQ TEXT CONTENT */}
-            <div style={{ backgroundColor: '#ffffff', borderRadius: '12px', padding: '28px', border: '1px solid #e6e6e6', color: '#2C3136', lineHeight: '1.7', fontSize: '13px' }}>
-                <h2 style={{ fontSize: '20px', fontWeight: '900', color: 'var(--emw--color-primary, #031A9A)', marginBottom: '12px' }}>
+            <div className="nexus-casino-seo">
+                <h2>
                     Play Casino Games At BetTOM
                 </h2>
-                <p style={{ marginBottom: '16px', color: '#636363' }}>
+                <p style={{ marginBottom: '16px', color: 'var(--text-muted)' }}>
                     From online roulette and blackjack to new and classic online slots, BetTOM provides an array of opportunities to play casino games in the UK safely, securely and legally. Explore top titles from leading providers including Pragmatic Play, Blueprint Gaming, Evolution, and Hacksaw Gaming.
                 </p>
-                <h3 style={{ fontSize: '15px', fontWeight: '800', color: '#000000', marginBottom: '8px' }}>
+                <h3>
                     How To Play Casino Online Safely And Smoothly
                 </h3>
-                <p style={{ color: '#636363' }}>
+                <p style={{ color: 'var(--text-muted)' }}>
                     Simply hit the ‘Join’ button to activate your account. Enjoy responsive in-browser gameplay on desktop or mobile with touch-friendly controls and certified random number generators ensuring fair outcomes on every spin.
                 </p>
             </div>
@@ -165,54 +151,36 @@ export default function Casino() {
 // SUBCOMPONENT: GAME SECTION GRID
 function GameSection({ title, count, games }) {
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #e6e6e6', paddingBottom: '8px' }}>
-                <div style={{ fontSize: '15px', fontWeight: '900', color: 'var(--emw--color-primary, #031A9A)', textTransform: 'uppercase' }}>
+        <div className="nexus-casino-section">
+            <div className="nexus-casino-section-header">
+                <div className="title">
                     {title}
                 </div>
-                <span style={{ fontSize: '11px', fontWeight: '700', color: 'var(--emw--color-secondary, #FF2925)', cursor: 'pointer' }}>
+                <span className="show-all">
                     Show all ({count})
                 </span>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))', gap: '14px' }}>
+            <div className="nexus-casino-games-grid">
                 {games.map((game, idx) => (
                     <div
                         key={idx}
-                        style={{
-                            position: 'relative',
-                            backgroundColor: '#ffffff',
-                            borderRadius: '10px',
-                            overflow: 'hidden',
-                            boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
-                            border: '1px solid #e6e6e6',
-                            cursor: 'pointer',
-                            transition: 'transform 0.2s ease, boxShadow 0.2s ease'
-                        }}
-                        onMouseEnter={(e) => {
-                            e.currentTarget.style.transform = 'translateY(-4px)';
-                            e.currentTarget.style.boxShadow = '0 6px 14px rgba(0,0,0,0.15)';
-                        }}
-                        onMouseLeave={(e) => {
-                            e.currentTarget.style.transform = 'none';
-                            e.currentTarget.style.boxShadow = '0 2px 8px rgba(0,0,0,0.08)';
-                        }}
+                        className="nexus-casino-game-card"
                     >
                         {game.isNew && (
-                            <span style={{ position: 'absolute', top: '8px', left: '8px', backgroundColor: '#FF2925', color: '#ffffff', fontSize: '8px', fontWeight: '900', padding: '2px 6px', borderRadius: '4px', zIndex: 2 }}>
+                            <span className="new-badge">
                                 NEW
                             </span>
                         )}
                         <img
                             src={game.img}
                             alt={game.title}
-                            style={{ width: '100%', height: '140px', objectFit: 'cover', display: 'block' }}
                         />
-                        <div style={{ padding: '8px 10px', display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                            <span style={{ fontSize: '11px', fontWeight: '800', color: '#000000', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        <div className="info">
+                            <span className="title">
                                 {game.title}
                             </span>
-                            <span style={{ fontSize: '9px', color: '#828282' }}>
+                            <span className="provider">
                                 {game.provider}
                             </span>
                         </div>

@@ -57,7 +57,6 @@ const sportCounts = {
   Volleyball: 1
 };
 
-// Generates matches based on activeSport and counts
 const generateMatchesForSport = (sport) => {
   const count = sportCounts[sport] || 0;
   if (count === 0) return [];
@@ -74,7 +73,6 @@ const generateMatchesForSport = (sport) => {
     const teamIdx = Math.floor(i / leaguesForSport.length) % leagueConfig.teams.length;
     const teamPair = leagueConfig.teams[teamIdx];
     
-    // Append index offset to make duplicate team matchings look distinct
     const duplicateRound = Math.floor(i / (leaguesForSport.length * leagueConfig.teams.length));
     const suffix = duplicateRound > 0 ? ` ${String.fromCharCode(64 + duplicateRound)}` : '';
     
@@ -89,7 +87,6 @@ const generateMatchesForSport = (sport) => {
     let oddsOU = { val: '2.5', over: '5/6', under: '5/6' };
     let oddsBTTS = { yes: '4/5', no: '10/11' };
 
-    // Sport specific rendering logic
     switch (sport) {
       case 'Football':
         time = `${15 + (i * 3.5) % 75}'`;
@@ -224,7 +221,6 @@ const generateMatchesForSport = (sport) => {
     });
   }
 
-  // Group by league Name
   const grouped = {};
   matches.forEach(m => {
     if (!grouped[m.leagueName]) {
@@ -238,6 +234,24 @@ const generateMatchesForSport = (sport) => {
     matches: grouped[name]
   }));
 };
+
+// Subcomponent: OddsButton
+function OddsButton({ label, value, isSel, isDisabled, onClick }) {
+  return (
+    <button
+      onClick={onClick}
+      disabled={isDisabled}
+      className={`nexus-live-odds-btn ${isSel ? 'active' : ''}`}
+    >
+      <span className="label">
+        {label}
+      </span>
+      <span className="val">
+        {value}
+      </span>
+    </button>
+  );
+}
 
 export default function LiveMatchList({ activeSport = 'Football', selections = [], onOddsSelect }) {
   const [collapsedLeagues, setCollapsedLeagues] = useState({});
@@ -269,27 +283,11 @@ export default function LiveMatchList({ activeSport = 'Football', selections = [
     onOddsSelect(matchObj, marketType, selectionName, oddsValue);
   };
 
-  // Generate leagues dynamically depending on selected activeSport
   const leagues = useMemo(() => generateMatchesForSport(activeSport), [activeSport]);
 
   if (leagues.length === 0) {
     return (
-      <div style={{
-        backgroundColor: '#ffffff',
-        padding: '36px',
-        textAlign: 'center',
-        borderRadius: '8px',
-        color: 'var(--emw--color-gray-150, #828282)',
-        border: '1.5px dashed var(--emw--color-gray-100, #E6E6E6)',
-        fontSize: '13px',
-        fontWeight: '700',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: '8px',
-        marginTop: '12px'
-      }}>
+      <div className="nexus-live-empty-state">
         <span style={{ fontSize: '24px' }}>📡</span>
         <span>No live matches currently available for this sport.</span>
       </div>
@@ -297,54 +295,23 @@ export default function LiveMatchList({ activeSport = 'Football', selections = [
   }
 
   return (
-    <div style={{
-      display: 'flex',
-      flexDirection: 'column',
-      gap: '16px',
-      width: '100%',
-      fontFamily: 'var(--emw--font-family, sans-serif)',
-      color: 'var(--emw--color-gray-400, #2C3136)'
-    }}>
+    <div className="nexus-live-matches-list">
       {leagues.map((league) => {
-        const isCollapsed = collapsedLeagues[league.leagueName];
+        const isCollapsed = collapsedLeagues[league.leagueName] === true;
         return (
           <div
             key={league.leagueName}
-            style={{
-              backgroundColor: '#ffffff',
-              borderRadius: '8px',
-              border: '1px solid var(--emw--color-gray-100, #e6e6e6)',
-              overflow: 'hidden',
-              boxShadow: '0 2px 5px rgba(0,0,0,0.03)'
-            }}
+            className="nexus-league-card"
           >
             {/* League Header */}
             <div
               onClick={() => toggleCollapse(league.leagueName)}
-              style={{
-                backgroundColor: 'var(--emw--color-gray-50, #F9F8F8)',
-                padding: '12px 16px',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                cursor: 'pointer',
-                borderBottom: isCollapsed ? 'none' : '1px solid var(--emw--color-gray-100, #e6e6e6)',
-                userSelect: 'none',
-                transition: 'background-color 0.2s ease'
-              }}
-              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#f1f1f1'}
-              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'var(--emw--color-gray-50, #F9F8F8)'}
+              className="nexus-live-league-header"
             >
-              <span style={{
-                fontSize: '13px',
-                fontWeight: '900',
-                color: 'var(--emw--color-navy, #020931)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.3px'
-              }}>
+              <span>
                 {league.leagueName}
               </span>
-              <div style={{ display: 'flex', alignItems: 'center', color: 'var(--emw--color-gray-150, #828282)' }}>
+              <div className="arrow">
                 {isCollapsed ? <ChevronRight size={18} /> : <ChevronDown size={18} />}
               </div>
             </div>
@@ -352,21 +319,8 @@ export default function LiveMatchList({ activeSport = 'Football', selections = [
             {/* Match Rows */}
             {!isCollapsed && (
               <div style={{ display: 'flex', flexDirection: 'column' }}>
-                {/* Column Headers for alignment */}
-                <div style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'minmax(220px, 2fr) 1.2fr 0.9fr 0.9fr 80px',
-                  gap: '12px',
-                  padding: '8px 16px 4px 16px',
-                  borderBottom: '1px solid var(--emw--color-gray-100, #e6e6e6)',
-                  backgroundColor: '#fafafa',
-                  fontSize: '9px',
-                  fontWeight: '900',
-                  color: 'var(--emw--color-gray-150, #828282)',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.5px',
-                  textAlign: 'center'
-                }}>
+                {/* Column Headers */}
+                <div className="nexus-live-col-headers">
                   <div style={{ textAlign: 'left' }}>Event / Live Scores</div>
                   <div>Match Odds (1X2)</div>
                   <div>Over/Under</div>
@@ -376,402 +330,99 @@ export default function LiveMatchList({ activeSport = 'Football', selections = [
 
                 {/* Matches loop */}
                 {league.matches.map((match, idx) => {
-                  const borderBottom = idx === league.matches.length - 1 ? 'none' : '1px solid var(--emw--color-background, #E8E8E8)';
+                  const isLast = idx === league.matches.length - 1;
+                  const borderBottom = isLast ? 'none' : '1px solid var(--glass-border)';
                   return (
                     <div
                       key={match.id}
-                      style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'minmax(220px, 2fr) 1.2fr 0.9fr 0.9fr 80px',
-                        gap: '12px',
-                        padding: '12px 16px',
-                        alignItems: 'center',
-                        borderBottom,
-                        transition: 'background-color 0.15s ease'
-                      }}
-                      onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#fdfdfd'}
-                      onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
+                      className="nexus-live-match-row"
+                      style={{ borderBottom }}
                     >
                       {/* Left Column: Match Info */}
-                      <div style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '16px',
-                        justifyContent: 'space-between'
-                      }}>
+                      <div className="nexus-live-info-col">
                         {/* Time & Period */}
-                        <div style={{
-                          display: 'flex',
-                          flexDirection: 'column',
-                          minWidth: '60px',
-                          fontSize: '11px',
-                          fontWeight: '900',
-                          color: 'var(--emw--color-secondary, #FF2925)',
-                          lineHeight: '1.2'
-                        }}>
+                        <div className="time-box">
                           <span>{match.time}</span>
-                          <span style={{ fontSize: '9px', fontWeight: '700', color: 'var(--emw--color-gray-300, #636363)', marginTop: '2px' }}>{match.period}</span>
+                          <span className="period">{match.period}</span>
                         </div>
 
                         {/* Team Names and Scores */}
-                        <div style={{
-                          display: 'flex',
-                          flex: 1,
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
-                          gap: '12px'
-                        }}>
-                          <div style={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            gap: '4px'
-                          }}>
-                            <span style={{ fontSize: '13px', fontWeight: '800', color: '#111827' }}>
-                              {match.homeTeam}
-                            </span>
-                            <span style={{ fontSize: '13px', fontWeight: '800', color: '#111827' }}>
-                              {match.awayTeam}
-                            </span>
+                        <div className="teams-box">
+                          <div className="team-names">
+                            <span>{match.homeTeam}</span>
+                            <span>{match.awayTeam}</span>
                           </div>
 
-                          <div style={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            alignItems: 'flex-end',
-                            gap: '4px',
-                            marginRight: '8px'
-                          }}>
-                            <span style={{ fontSize: '13px', fontWeight: '900', color: 'var(--emw--color-secondary, #FF2925)' }}>
-                              {match.homeScore}
-                            </span>
-                            <span style={{ fontSize: '13px', fontWeight: '900', color: 'var(--emw--color-secondary, #FF2925)' }}>
-                              {match.awayScore}
-                            </span>
+                          <div className="scores">
+                            <span>{match.homeScore}</span>
+                            <span>{match.awayScore}</span>
                           </div>
                         </div>
                       </div>
 
                       {/* Column 2: 1X2 Odds */}
-                      <div style={{
-                        display: 'flex',
-                        gap: '4px',
-                        justifyContent: 'center'
-                      }}>
-                        {/* Home Button */}
-                        {(() => {
-                          const isSel = isSelected(match.id, '1x2', 'Home');
-                          return (
-                            <button
-                              onClick={() => handleSelect(match, '1x2', 'Home', match.odds1x2.home)}
-                              disabled={match.odds1x2.home === '—'}
-                              style={{
-                                flex: 1,
-                                height: '38px',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                backgroundColor: isSel ? 'var(--odds-btn-active-bg, #fdc615)' : '#f9f8f8',
-                                border: isSel ? '1px solid var(--odds-btn-active-bg, #fdc615)' : '1px solid #e6e6e6',
-                                borderRadius: '4px',
-                                cursor: match.odds1x2.home === '—' ? 'not-allowed' : 'pointer',
-                                opacity: match.odds1x2.home === '—' ? 0.5 : 1,
-                                transition: 'all 0.15s ease'
-                              }}
-                              onMouseEnter={(e) => {
-                                if (!isSel && match.odds1x2.home !== '—') {
-                                  e.currentTarget.style.backgroundColor = '#f1f1f1';
-                                  e.currentTarget.style.borderColor = '#d1d1d1';
-                                }
-                              }}
-                              onMouseLeave={(e) => {
-                                if (!isSel && match.odds1x2.home !== '—') {
-                                  e.currentTarget.style.backgroundColor = '#f9f8f8';
-                                  e.currentTarget.style.borderColor = '#e6e6e6';
-                                }
-                              }}
-                            >
-                              <span style={{ fontSize: '8px', color: 'var(--emw--color-gray-150, #828282)', fontWeight: '700', textTransform: 'uppercase' }}>1</span>
-                              <span style={{ fontSize: '11px', color: '#111827', fontWeight: '900', marginTop: '1px' }}>{match.odds1x2.home}</span>
-                            </button>
-                          );
-                        })()}
-
-                        {/* Draw Button */}
-                        {(() => {
-                          const isSel = isSelected(match.id, '1x2', 'Draw');
-                          const isDisabled = match.odds1x2.draw === '—';
-                          return (
-                            <button
-                              onClick={() => handleSelect(match, '1x2', 'Draw', match.odds1x2.draw)}
-                              disabled={isDisabled}
-                              style={{
-                                flex: 1,
-                                height: '38px',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                backgroundColor: isSel ? 'var(--odds-btn-active-bg, #fdc615)' : '#f9f8f8',
-                                border: isSel ? '1px solid var(--odds-btn-active-bg, #fdc615)' : '1px solid #e6e6e6',
-                                borderRadius: '4px',
-                                cursor: isDisabled ? 'not-allowed' : 'pointer',
-                                opacity: isDisabled ? 0.5 : 1,
-                                transition: 'all 0.15s ease'
-                              }}
-                              onMouseEnter={(e) => {
-                                if (!isSel && !isDisabled) {
-                                  e.currentTarget.style.backgroundColor = '#f1f1f1';
-                                  e.currentTarget.style.borderColor = '#d1d1d1';
-                                }
-                              }}
-                              onMouseLeave={(e) => {
-                                if (!isSel && !isDisabled) {
-                                  e.currentTarget.style.backgroundColor = '#f9f8f8';
-                                  e.currentTarget.style.borderColor = '#e6e6e6';
-                                }
-                              }}
-                            >
-                              <span style={{ fontSize: '8px', color: 'var(--emw--color-gray-150, #828282)', fontWeight: '700', textTransform: 'uppercase' }}>X</span>
-                              <span style={{ fontSize: '11px', color: '#111827', fontWeight: '900', marginTop: '1px' }}>{match.odds1x2.draw}</span>
-                            </button>
-                          );
-                        })()}
-
-                        {/* Away Button */}
-                        {(() => {
-                          const isSel = isSelected(match.id, '1x2', 'Away');
-                          const isDisabled = match.odds1x2.away === '—';
-                          return (
-                            <button
-                              onClick={() => handleSelect(match, '1x2', 'Away', match.odds1x2.away)}
-                              disabled={isDisabled}
-                              style={{
-                                flex: 1,
-                                height: '38px',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                backgroundColor: isSel ? 'var(--odds-btn-active-bg, #fdc615)' : '#f9f8f8',
-                                border: isSel ? '1px solid var(--odds-btn-active-bg, #fdc615)' : '1px solid #e6e6e6',
-                                borderRadius: '4px',
-                                cursor: isDisabled ? 'not-allowed' : 'pointer',
-                                opacity: isDisabled ? 0.5 : 1,
-                                transition: 'all 0.15s ease'
-                              }}
-                              onMouseEnter={(e) => {
-                                if (!isSel && !isDisabled) {
-                                  e.currentTarget.style.backgroundColor = '#f1f1f1';
-                                  e.currentTarget.style.borderColor = '#d1d1d1';
-                                }
-                              }}
-                              onMouseLeave={(e) => {
-                                if (!isSel && !isDisabled) {
-                                  e.currentTarget.style.backgroundColor = '#f9f8f8';
-                                  e.currentTarget.style.borderColor = '#e6e6e6';
-                                }
-                              }}
-                            >
-                              <span style={{ fontSize: '8px', color: 'var(--emw--color-gray-150, #828282)', fontWeight: '700', textTransform: 'uppercase' }}>2</span>
-                              <span style={{ fontSize: '11px', color: '#111827', fontWeight: '900', marginTop: '1px' }}>{match.odds1x2.away}</span>
-                            </button>
-                          );
-                        })()}
+                      <div style={{ display: 'flex', gap: '4px', justifyContent: 'center' }}>
+                        <OddsButton
+                          label="1"
+                          value={match.odds1x2.home}
+                          isSel={isSelected(match.id, '1x2', 'Home')}
+                          isDisabled={match.odds1x2.home === '—'}
+                          onClick={() => handleSelect(match, '1x2', 'Home', match.odds1x2.home)}
+                        />
+                        <OddsButton
+                          label="X"
+                          value={match.odds1x2.draw}
+                          isSel={isSelected(match.id, '1x2', 'Draw')}
+                          isDisabled={match.odds1x2.draw === '—'}
+                          onClick={() => handleSelect(match, '1x2', 'Draw', match.odds1x2.draw)}
+                        />
+                        <OddsButton
+                          label="2"
+                          value={match.odds1x2.away}
+                          isSel={isSelected(match.id, '1x2', 'Away')}
+                          isDisabled={match.odds1x2.away === '—'}
+                          onClick={() => handleSelect(match, '1x2', 'Away', match.odds1x2.away)}
+                        />
                       </div>
 
                       {/* Column 3: Over/Under */}
-                      <div style={{
-                        display: 'flex',
-                        gap: '4px',
-                        justifyContent: 'center'
-                      }}>
-                        {/* Over Button */}
-                        {(() => {
-                          const outcomeName = `Over ${match.oddsOU.val}`;
-                          const isSel = isSelected(match.id, 'OU', outcomeName);
-                          const isDisabled = match.oddsOU.over === '—';
-                          return (
-                            <button
-                              onClick={() => handleSelect(match, 'OU', outcomeName, match.oddsOU.over)}
-                              disabled={isDisabled}
-                              style={{
-                                flex: 1,
-                                height: '38px',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                backgroundColor: isSel ? 'var(--odds-btn-active-bg, #fdc615)' : '#f9f8f8',
-                                border: isSel ? '1px solid var(--odds-btn-active-bg, #fdc615)' : '1px solid #e6e6e6',
-                                borderRadius: '4px',
-                                cursor: isDisabled ? 'not-allowed' : 'pointer',
-                                opacity: isDisabled ? 0.5 : 1,
-                                transition: 'all 0.15s ease'
-                              }}
-                              onMouseEnter={(e) => {
-                                if (!isSel && !isDisabled) {
-                                  e.currentTarget.style.backgroundColor = '#f1f1f1';
-                                  e.currentTarget.style.borderColor = '#d1d1d1';
-                                }
-                              }}
-                              onMouseLeave={(e) => {
-                                if (!isSel && !isDisabled) {
-                                  e.currentTarget.style.backgroundColor = '#f9f8f8';
-                                  e.currentTarget.style.borderColor = '#e6e6e6';
-                                }
-                              }}
-                            >
-                              <span style={{ fontSize: '8px', color: 'var(--emw--color-gray-150, #828282)', fontWeight: '700', textTransform: 'uppercase' }}>O {match.oddsOU.val}</span>
-                              <span style={{ fontSize: '11px', color: '#111827', fontWeight: '900', marginTop: '1px' }}>{match.oddsOU.over}</span>
-                            </button>
-                          );
-                        })()}
-
-                        {/* Under Button */}
-                        {(() => {
-                          const outcomeName = `Under ${match.oddsOU.val}`;
-                          const isSel = isSelected(match.id, 'OU', outcomeName);
-                          const isDisabled = match.oddsOU.under === '—';
-                          return (
-                            <button
-                              onClick={() => handleSelect(match, 'OU', outcomeName, match.oddsOU.under)}
-                              disabled={isDisabled}
-                              style={{
-                                flex: 1,
-                                height: '38px',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                backgroundColor: isSel ? 'var(--odds-btn-active-bg, #fdc615)' : '#f9f8f8',
-                                border: isSel ? '1px solid var(--odds-btn-active-bg, #fdc615)' : '1px solid #e6e6e6',
-                                borderRadius: '4px',
-                                cursor: isDisabled ? 'not-allowed' : 'pointer',
-                                opacity: isDisabled ? 0.5 : 1,
-                                transition: 'all 0.15s ease'
-                              }}
-                              onMouseEnter={(e) => {
-                                if (!isSel && !isDisabled) {
-                                  e.currentTarget.style.backgroundColor = '#f1f1f1';
-                                  e.currentTarget.style.borderColor = '#d1d1d1';
-                                }
-                              }}
-                              onMouseLeave={(e) => {
-                                if (!isSel && !isDisabled) {
-                                  e.currentTarget.style.backgroundColor = '#f9f8f8';
-                                  e.currentTarget.style.borderColor = '#e6e6e6';
-                                }
-                              }}
-                            >
-                              <span style={{ fontSize: '8px', color: 'var(--emw--color-gray-150, #828282)', fontWeight: '700', textTransform: 'uppercase' }}>U {match.oddsOU.val}</span>
-                              <span style={{ fontSize: '11px', color: '#111827', fontWeight: '900', marginTop: '1px' }}>{match.oddsOU.under}</span>
-                            </button>
-                          );
-                        })()}
+                      <div style={{ display: 'flex', gap: '4px', justifyContent: 'center' }}>
+                        <OddsButton
+                          label={`O ${match.oddsOU.val}`}
+                          value={match.oddsOU.over}
+                          isSel={isSelected(match.id, 'OU', `Over ${match.oddsOU.val}`)}
+                          isDisabled={match.oddsOU.over === '—'}
+                          onClick={() => handleSelect(match, 'OU', `Over ${match.oddsOU.val}`, match.oddsOU.over)}
+                        />
+                        <OddsButton
+                          label={`U ${match.oddsOU.val}`}
+                          value={match.oddsOU.under}
+                          isSel={isSelected(match.id, 'OU', `Under ${match.oddsOU.val}`)}
+                          isDisabled={match.oddsOU.under === '—'}
+                          onClick={() => handleSelect(match, 'OU', `Under ${match.oddsOU.val}`, match.oddsOU.under)}
+                        />
                       </div>
 
                       {/* Column 4: BTTS */}
-                      <div style={{
-                        display: 'flex',
-                        gap: '4px',
-                        justifyContent: 'center'
-                      }}>
-                        {/* Yes Button */}
-                        {(() => {
-                          const isSel = isSelected(match.id, 'BTTS', 'Yes');
-                          const isDisabled = match.oddsBTTS.yes === '—';
-                          return (
-                            <button
-                              onClick={() => handleSelect(match, 'BTTS', 'Yes', match.oddsBTTS.yes)}
-                              disabled={isDisabled}
-                              style={{
-                                flex: 1,
-                                height: '38px',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                backgroundColor: isSel ? 'var(--odds-btn-active-bg, #fdc615)' : '#f9f8f8',
-                                border: isSel ? '1px solid var(--odds-btn-active-bg, #fdc615)' : '1px solid #e6e6e6',
-                                borderRadius: '4px',
-                                cursor: isDisabled ? 'not-allowed' : 'pointer',
-                                opacity: isDisabled ? 0.5 : 1,
-                                transition: 'all 0.15s ease'
-                              }}
-                              onMouseEnter={(e) => {
-                                if (!isSel && !isDisabled) {
-                                  e.currentTarget.style.backgroundColor = '#f1f1f1';
-                                  e.currentTarget.style.borderColor = '#d1d1d1';
-                                }
-                              }}
-                              onMouseLeave={(e) => {
-                                if (!isSel && !isDisabled) {
-                                  e.currentTarget.style.backgroundColor = '#f9f8f8';
-                                  e.currentTarget.style.borderColor = '#e6e6e6';
-                                }
-                              }}
-                            >
-                              <span style={{ fontSize: '8px', color: 'var(--emw--color-gray-150, #828282)', fontWeight: '700', textTransform: 'uppercase' }}>Yes</span>
-                              <span style={{ fontSize: '11px', color: '#111827', fontWeight: '900', marginTop: '1px' }}>{match.oddsBTTS.yes}</span>
-                            </button>
-                          );
-                        })()}
-
-                        {/* No Button */}
-                        {(() => {
-                          const isSel = isSelected(match.id, 'BTTS', 'No');
-                          const isDisabled = match.oddsBTTS.no === '—';
-                          return (
-                            <button
-                              onClick={() => handleSelect(match, 'BTTS', 'No', match.oddsBTTS.no)}
-                              disabled={isDisabled}
-                              style={{
-                                flex: 1,
-                                height: '38px',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                backgroundColor: isSel ? 'var(--odds-btn-active-bg, #fdc615)' : '#f9f8f8',
-                                border: isSel ? '1px solid var(--odds-btn-active-bg, #fdc615)' : '1px solid #e6e6e6',
-                                borderRadius: '4px',
-                                cursor: isDisabled ? 'not-allowed' : 'pointer',
-                                opacity: isDisabled ? 0.5 : 1,
-                                transition: 'all 0.15s ease'
-                              }}
-                              onMouseEnter={(e) => {
-                                if (!isSel && !isDisabled) {
-                                  e.currentTarget.style.backgroundColor = '#f1f1f1';
-                                  e.currentTarget.style.borderColor = '#d1d1d1';
-                                }
-                              }}
-                              onMouseLeave={(e) => {
-                                if (!isSel && !isDisabled) {
-                                  e.currentTarget.style.backgroundColor = '#f9f8f8';
-                                  e.currentTarget.style.borderColor = '#e6e6e6';
-                                }
-                              }}
-                            >
-                              <span style={{ fontSize: '8px', color: 'var(--emw--color-gray-150, #828282)', fontWeight: '700', textTransform: 'uppercase' }}>No</span>
-                              <span style={{ fontSize: '11px', color: '#111827', fontWeight: '900', marginTop: '1px' }}>{match.oddsBTTS.no}</span>
-                            </button>
-                          );
-                        })()}
+                      <div style={{ display: 'flex', gap: '4px', justifyContent: 'center' }}>
+                        <OddsButton
+                          label="Yes"
+                          value={match.oddsBTTS.yes}
+                          isSel={isSelected(match.id, 'BTTS', 'Yes')}
+                          isDisabled={match.oddsBTTS.yes === '—'}
+                          onClick={() => handleSelect(match, 'BTTS', 'Yes', match.oddsBTTS.yes)}
+                        />
+                        <OddsButton
+                          label="No"
+                          value={match.oddsBTTS.no}
+                          isSel={isSelected(match.id, 'BTTS', 'No')}
+                          isDisabled={match.oddsBTTS.no === '—'}
+                          onClick={() => handleSelect(match, 'BTTS', 'No', match.oddsBTTS.no)}
+                        />
                       </div>
 
                       {/* Far Right: extraMarkets count and Chevron */}
-                      <div style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'flex-end',
-                        gap: '4px',
-                        fontSize: '11px',
-                        fontWeight: '800',
-                        color: 'var(--emw--color-gray-150, #828282)',
-                        cursor: 'pointer',
-                        paddingRight: '4px'
-                      }}>
+                      <div className="nexus-live-extra-markets">
                         <span>+{match.extraMarkets}</span>
                         <ChevronRight size={14} />
                       </div>

@@ -1,71 +1,72 @@
-import React from 'react';
-import { Lock, LogOut, User } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Lock, LogOut, User, ChevronDown, Wallet, ArrowUpRight, UserCheck, History, Settings, Menu } from 'lucide-react';
 
-export default function Header({ 
-  user, 
-  onLoginClick, 
-  onRegisterClick, 
+export default function Header({
+  user,
+  onLoginClick,
+  onRegisterClick,
   onLogout,
   activeMainTab,
   onMainTabSelect,
-  onDepositClick
+  onDepositClick,
+  onMenuClick
 }) {
+  const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
+  const dropdownRef = useRef(null);
+
+  const handleComingSoon = () => {
+    alert('This feature is coming soon!');
+    setIsProfileMenuOpen(false);
+  };
+
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsProfileMenuOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
   const navItems = [
-    { label: 'Sports' },
-    { label: 'In-Play' },
-    { label: 'E-Sports' },
-    { label: 'Casino' },
-    { label: 'Live Casino' },
-    { label: 'Virtuals' },
-    { label: 'Tournaments' },
-    { label: 'Promotions' }
+    { label: 'Sports' }, { label: 'In-Play' }, { label: 'E-Sports' },
+    { label: 'Casino' }, { label: 'Live Casino' }, { label: 'Virtuals' },
+    { label: 'Tournaments' }, { label: 'Promotions' }
   ];
 
   return (
-    <header style={{
-      backgroundColor: 'var(--emw--color-primary-dark)',
-      borderBottom: '4px solid var(--emw--color-primary)',
-      padding: '0 24px',
-      height: '70px',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      position: 'sticky',
-      top: 0,
-      zIndex: 900,
-      boxShadow: '0 2px 10px rgba(0,0,0,0.3)'
-    }}>
-      {/* Left side: Logo */}
-      <div style={{ display: 'flex', alignItems: 'center', height: '100%' }}>
-        <a href="/" style={{ display: 'flex', alignItems: 'center' }}>
-          <img 
-            src="/assets/logo/operatorlogo.svg" 
-            alt="BetTom Logo" 
-            style={{ height: '42px', display: 'block' }}
-          />
-        </a>
+    <header className="nexus-header">
+
+      {/* 1. Hamburger menu & Logo wrapper */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <button 
+          className="nexus-hamburger-btn" 
+          onClick={onMenuClick}
+          aria-label="Toggle menu"
+        >
+          <Menu size={20} />
+        </button>
+        <div 
+          className="nexus-header-logo" 
+          style={{ cursor: 'pointer' }}
+          onClick={() => onMainTabSelect('Sports')}
+        >
+          NEXUS<span>BET</span>
+        </div>
       </div>
 
-      {/* Middle side: Navigation links */}
-      <nav style={{ display: 'flex', gap: '2px', height: '100%', alignItems: 'center' }}>
+      {/* 2. Navigation Links */}
+      <nav className="nexus-header-nav">
         {navItems.map((item) => {
           const isActive = activeMainTab === item.label;
           return (
             <button
               key={item.label}
               onClick={() => onMainTabSelect(item.label)}
-              style={{
-                padding: '0 16px',
-                height: '100%',
-                fontSize: '13px',
-                fontWeight: '700',
-                textTransform: 'uppercase',
-                color: isActive ? '#ffffff' : 'rgba(255, 255, 255, 0.7)',
-                borderBottom: isActive ? '4px solid var(--emw--color-secondary)' : '4px solid transparent',
-                transition: 'all 0.2s',
-                display: 'flex',
-                alignItems: 'center'
-              }}
+              className={`nexus-nav-item ${isActive ? 'active' : ''}`}
             >
               {item.label}
             </button>
@@ -73,103 +74,144 @@ export default function Header({
         })}
       </nav>
 
-      {/* Right side: Login / Register / User profile */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      {/* 3. Auth Buttons */}
+      <div className="nexus-header-right">
         {user ? (
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'flex-end',
-              color: '#ffffff'
-            }}>
-              <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.7)', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                <User size={12} /> {user.username}
-              </span>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '2px' }}>
-                <span style={{ fontSize: '15px', fontWeight: '900', color: '#e5b204' }}>
+            <div className="nexus-user-info">
+              <div className="nexus-profile-dropdown-container" ref={dropdownRef}>
+                <button
+                  type="button"
+                  onClick={() => setIsProfileMenuOpen(prev => !prev)}
+                  className="nexus-username-badge-btn"
+                >
+                  <User size={12} />
+                  <span>{user.username}</span>
+                  <ChevronDown
+                    size={12}
+                    style={{
+                      transition: 'transform 0.2s',
+                      transform: isProfileMenuOpen ? 'rotate(180deg)' : 'rotate(0deg)'
+                    }}
+                  />
+                </button>
+
+                {isProfileMenuOpen && (
+                  <div className="nexus-profile-dropdown">
+                    {/* Header Section */}
+                    <div className="nexus-dropdown-section nexus-dropdown-header">
+                      <span className="nexus-dropdown-username">{user.username}</span>
+                      <span className="nexus-dropdown-email">{user.email || 'user@example.com'}</span>
+                    </div>
+
+                    {/* Balance Section */}
+                    <div className="nexus-dropdown-section nexus-dropdown-balances">
+                      <div className="nexus-dropdown-balance-row">
+                        <span className="nexus-dropdown-balance-label">Main Account</span>
+                        <span className="nexus-dropdown-balance-value highlight">
+                          £{user.balance.toFixed(2)}
+                        </span>
+                      </div>
+                      <div className="nexus-dropdown-balance-row">
+                        <span className="nexus-dropdown-balance-label">Unsettled Bets</span>
+                        <span className="nexus-dropdown-balance-value">
+                          £0.00
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Action Links */}
+                    <div className="nexus-dropdown-section" style={{ padding: '6px 0', display: 'flex', flexDirection: 'column' }}>
+                      <button
+                        type="button"
+                        className="nexus-dropdown-item"
+                        onClick={handleComingSoon}
+                      >
+                        <Wallet size={14} />
+                        <span>Make a Deposit</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        className="nexus-dropdown-item"
+                        onClick={handleComingSoon}
+                      >
+                        <ArrowUpRight size={14} />
+                        <span>Withdraw Funds</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        className="nexus-dropdown-item"
+                        onClick={handleComingSoon}
+                      >
+                        <UserCheck size={14} />
+                        <span>Personal Profile</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        className="nexus-dropdown-item"
+                        onClick={handleComingSoon}
+                      >
+                        <History size={14} />
+                        <span>Bet History</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        className="nexus-dropdown-item"
+                        onClick={handleComingSoon}
+                      >
+                        <Settings size={14} />
+                        <span>Account Settings</span>
+                      </button>
+                    </div>
+
+                    {/* Footer Section */}
+                    <div className="nexus-dropdown-footer">
+                      <button
+                        type="button"
+                        className="nexus-dropdown-item"
+                        onClick={() => {
+                          setIsProfileMenuOpen(false);
+                          if (onLogout) onLogout();
+                        }}
+                      >
+                        <LogOut size={14} />
+                        <span>Log Out</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div className="nexus-balance-wrapper">
+                <span className="nexus-balance-amount">
                   £{user.balance.toFixed(2)}
                 </span>
-                <button 
-                  onClick={onDepositClick}
-                  style={{
-                    background: 'var(--emw--color-secondary)',
-                    color: '#ffffff',
-                    border: 'none',
-                    padding: '3px 8px',
-                    borderRadius: '4px',
-                    fontSize: '10px',
-                    fontWeight: '900',
-                    textTransform: 'uppercase',
-                    cursor: 'pointer',
-                    transition: 'opacity 0.2s'
-                  }}
-                  onMouseEnter={(e) => e.currentTarget.style.opacity = '0.9'}
-                  onMouseLeave={(e) => e.currentTarget.style.opacity = '1'}
+                <button
+                  onClick={onDepositClick || (() => alert('Deposit feature coming soon!'))}
+                  className="nexus-btn-deposit"
                 >
                   Deposit
                 </button>
               </div>
             </div>
-            
-            <button 
-              onClick={onLogout}
-              style={{
-                background: 'rgba(255,255,255,0.1)',
-                color: '#ffffff',
-                padding: '8px 12px',
-                borderRadius: '4px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                fontSize: '12px',
-                fontWeight: '700',
-                textTransform: 'uppercase',
-                border: '1px solid rgba(255,255,255,0.2)'
-              }}
-            >
-              <LogOut size={14} />
-              Logout
-            </button>
           </div>
         ) : (
-          <div style={{ display: 'flex', gap: '8px' }}>
-            <button 
+          <div style={{ display: 'flex', gap: '12px' }}>
+            <button
               onClick={onRegisterClick}
-              className="SignInButton"
-              style={{
-                background: '#ffffff',
-                color: 'var(--emw--color-primary-dark)',
-                padding: '8px 20px',
-                borderRadius: '20px',
-                fontSize: '12px',
-                fontWeight: '700',
-                textTransform: 'uppercase',
-                border: '1px solid #ffffff',
-                boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
-              }}
+              className="nexus-btn-join"
             >
               Join
             </button>
-            <button 
+            <button
               onClick={onLoginClick}
-              className="RegisterButton"
-              style={{
-                background: 'linear-gradient(135deg, var(--emw--color-primary) 0%, var(--emw--color-primary-dark) 100%)',
-                color: '#ffffff',
-                padding: '8px 20px',
-                borderRadius: '20px',
-                fontSize: '12px',
-                fontWeight: '700',
-                textTransform: 'uppercase',
-                border: '1px solid rgba(255,255,255,0.3)',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px'
-              }}
+              className="nexus-btn-login"
             >
-              <Lock size={12} />
-              Login
+              <Lock size={14} /> Login
             </button>
           </div>
         )}

@@ -9,13 +9,7 @@ export default function Banners({ onRGClick }) {
   ];
 
   return (
-    <div style={{
-      display: 'grid',
-      gridTemplateColumns: 'repeat(4, 1fr)',
-      gap: '12px',
-      width: '100%',
-      marginBottom: '4px'
-    }}>
+    <div className="nexus-grid-banners">
       {banners.map((banner) => (
         <div 
           key={banner.id}
@@ -24,29 +18,11 @@ export default function Banners({ onRGClick }) {
               onRGClick && onRGClick();
             }
           }}
-          style={{
-            position: 'relative',
-            height: '110px',
-            borderRadius: 'var(--emw--border-radius)',
-            overflow: 'hidden',
-            boxShadow: '0 2px 5px rgba(0,0,0,0.1)',
-            backgroundColor: '#020931',
-            border: '1.5px solid rgba(255,255,255,0.05)',
-            cursor: 'pointer',
-            transition: 'transform 0.2s',
-          }}
-          onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.02)'}
-          onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
+          className="nexus-banner-item"
         >
           <img 
             src={banner.img} 
             alt={banner.title} 
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              display: 'block'
-            }}
           />
         </div>
       ))}

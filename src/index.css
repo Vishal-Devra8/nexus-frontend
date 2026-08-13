@@ -1,404 +1,3442 @@
-@font-face {
-  font-family: 'PFBeauSansPro-Bold';
-  src: url('/assets/fonts/PFBeauSansPro-Bold.woff2') format('woff2');
-  font-weight: bold;
-  font-style: normal;
-  font-display: swap;
-}
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800;900&display=swap');
 
 :root {
-  --emw--font-family: "PFBeauSansPro-Bold", "Roboto", "Open Sans", sans-serif;
-  --emw--color-primary: #031A9A;
-  --emw--color-primary-dark: #031473;
-  --emw--color-secondary: #FF2925;
-  --emw--color-white: #FFFFFF;
-  --emw--color-black: #000000;
-  --emw--color-background: #E8E8E8;
-  --emw--color-navy: #020931;
-  --emw--color-gray-50: #F9F8F8;
-  --emw--color-gray-100: #E6E6E6;
-  --emw--color-gray-150: #828282;
-  --emw--color-gray-300: #636363;
-  --emw--color-gray-400: #2C3136;
-  --emw--border-radius: 6px;
-  --header-bg: #031A9A;
-  --footer-bg: #020931;
-  --sidebar-header-bg: #031473;
-  --odds-btn-bg: #FFFFFF;
-  --odds-btn-border: #E6E6E6;
-  --odds-btn-active-bg: #fdc615; /* Yellow for selected odds or active stats */
+  /* NexusBet Clean Sports Palette (Light Theme) */
+  --bg-base: #F1F5F9;
+  /* Light slate gray for the main background */
+  --bg-card: #FFFFFF;
+  /* Crisp white for cards, sidebars, and header */
+  --accent-cyan: #1D4ED8;
+  /* Trustworthy Royal Blue (replaces neon cyan) */
+  --accent-purple: #3B82F6;
+  /* Soft secondary blue */
+  --text-main: #0F172A;
+  /* Very dark slate for high readability */
+  --text-muted: #64748B;
+  /* Medium gray for secondary text */
+
+  /* Structural & Border Utilities */
+  --glass-bg: rgba(255, 255, 255, 0.9);
+  --glass-border: #E2E8F0;
+  /* Soft gray borders instead of dark glass */
+
+  /* Override old legacy variables */
+  --emw--color-primary: #FFFFFF;
+  --emw--color-primary-dark: #F1F5F9;
+  --emw--color-secondary: #1D4ED8;
+  --emw--color-black: #0F172A;
+  --emw--color-gray-100: #F8FAFC;
+  --emw--color-gray-150: #64748B;
+  --emw--color-gray-300: #CBD5E1;
 }
 
-* {
-  box-sizing: border-box;
+body,
+html,
+#root {
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', sans-serif;
   margin: 0;
   padding: 0;
+  height: 100vh;
+  overflow: hidden;
 }
 
-body {
-  font-family: var(--emw--font-family);
-  background-color: var(--emw--color-background);
-  color: var(--emw--color-gray-400);
-  overflow-x: hidden;
-  line-height: 1.5;
-}
+/* ==========================================
+   STRUCTURAL LAYOUT
+   ========================================== */
 
-/* Custom Scrollbars */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: var(--emw--color-navy);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--emw--color-primary);
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--emw--color-secondary);
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-button {
-  border: none;
-  background: none;
-  cursor: pointer;
-  font-family: inherit;
-}
-
-/* Main Layout Grid */
 .app-container {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  height: 100vh;
+  width: 100vw;
 }
 
 .main-content {
-  display: grid;
-  grid-template-columns: 240px 1fr 340px;
-  gap: 16px;
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 16px;
-  width: 100%;
-}
-
-@media (max-width: 1200px) {
-  .main-content {
-    grid-template-columns: 200px 1fr;
-  }
-  .right-sidebar {
-    display: none;
-  }
-}
-
-@media (max-width: 900px) {
-  .main-content {
-    grid-template-columns: 1fr;
-  }
-  .left-sidebar {
-    display: none;
-  }
-}
-
-/* Base styles for Left Sidebar */
-.left-sidebar {
   display: flex;
-  flex-direction: column;
-  gap: 16px;
-  position: sticky;
-  top: 86px;
-  max-height: calc(100vh - 102px);
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(3, 26, 154, 0.2) transparent;
-  overscroll-behavior: contain; /* Prevents scroll chaining to parent */
-  align-self: start; /* Prevents grid layout vertical stretching */
-}
-
-.left-sidebar::-webkit-scrollbar {
-  width: 6px;
-}
-.left-sidebar::-webkit-scrollbar-track {
-  background: transparent;
-}
-.left-sidebar::-webkit-scrollbar-thumb {
-  background: rgba(3, 26, 154, 0.15);
-  border-radius: 3px;
-}
-.left-sidebar::-webkit-scrollbar-thumb:hover {
-  background: rgba(3, 26, 154, 0.35);
-}
-
-/* Base styles for Right Sidebar */
-.right-sidebar {
-  display: flex;
-  flex-direction: column;
-  background-color: #ffffff;
-  border-radius: var(--emw--border-radius);
+  flex-direction: row;
+  flex: 1;
+  height: calc(100vh - 70px);
   overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-  border: 1px solid var(--emw--color-gray-100);
-  position: sticky;
-  top: 86px;
-  max-height: calc(100vh - 102px);
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(3, 26, 154, 0.2) transparent;
-  overscroll-behavior: contain; /* Prevents scroll chaining to parent */
-  align-self: start; /* Prevents grid layout vertical stretching */
 }
 
-.right-sidebar::-webkit-scrollbar {
-  width: 6px;
-}
-.right-sidebar::-webkit-scrollbar-track {
-  background: transparent;
-}
-.right-sidebar::-webkit-scrollbar-thumb {
-  background: rgba(3, 26, 154, 0.15);
-  border-radius: 3px;
-}
-.right-sidebar::-webkit-scrollbar-thumb:hover {
-  background: rgba(3, 26, 154, 0.35);
-}
-
-.sidebar-card {
-  background-color: var(--emw--color-white);
-  border-radius: var(--emw--border-radius);
-  overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-}
-
-.sidebar-title {
-  background-color: var(--sidebar-header-bg);
-  color: var(--emw--color-white);
-  padding: 8px 12px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-}
-
-/* Main Area Elements */
 .center-area {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  min-width: 0; /* Prevents flex children from overflowing */
+  overflow-y: auto;
+  background-color: var(--bg-base);
 }
 
-.center-area::-webkit-scrollbar {
-  display: none;
-}
-.center-area::-webkit-scrollbar-track {
-  background: transparent;
-}
-.center-area::-webkit-scrollbar-thumb {
-  background: rgba(3, 26, 154, 0.15);
-  border-radius: 3px;
-}
-.center-area::-webkit-scrollbar-thumb:hover {
-  background: rgba(3, 26, 154, 0.35);
+/* ==========================================
+   SCROLLBAR (Updated for Light Mode)
+   ========================================== */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
 
-/* Table Match List Styles */
-.league-container {
-  background-color: var(--emw--color-white);
-  border-radius: var(--emw--border-radius);
-  overflow: hidden;
-  margin-bottom: 16px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
 }
 
-.league-header {
-  background-color: var(--emw--color-white);
-  border-bottom: 2px solid var(--emw--color-background);
-  padding: 12px 16px;
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ==========================================
+   GLOBAL UTILITY & COMPONENT CLASSES (CENTRALIZED ARCHITECTURE)
+   ========================================== */
+
+/* Containers and Layouts */
+.nexus-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  padding-bottom: 40px;
+  background-color: var(--bg-base);
+}
+
+.nexus-flex-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.nexus-flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.nexus-flex-between {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-weight: 700;
-  font-size: 13px;
-  color: var(--emw--color-primary);
 }
 
-.match-table {
+.nexus-grid-games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 14px;
+}
+
+.nexus-grid-promos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.nexus-grid-banners {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
   width: 100%;
-  border-collapse: collapse;
-}
-
-.match-table th {
-  background-color: var(--emw--color-gray-50);
-  padding: 8px 12px;
-  font-size: 10px;
-  text-transform: uppercase;
-  color: var(--emw--color-gray-150);
-  text-align: center;
-  font-weight: 700;
-  border-bottom: 1px solid var(--emw--color-gray-100);
-}
-
-.match-table th.col-1x2 { width: 180px; }
-.match-table th.col-ou { width: 120px; }
-.match-table th.col-btts { width: 120px; }
-
-.match-row {
-  border-bottom: 1px solid var(--emw--color-gray-100);
-  transition: background-color 0.2s;
-}
-
-.match-row:hover {
-  background-color: rgba(3, 26, 154, 0.02);
-}
-
-.match-info-td {
-  padding: 12px 16px;
-}
-
-.match-time {
-  font-size: 10px;
-  color: var(--emw--color-gray-150);
   margin-bottom: 4px;
 }
 
-.match-teams {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--emw--color-gray-400);
+/* Cards */
+.nexus-card {
+  position: relative;
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nexus-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.nexus-card-game {
+  position: relative;
+  background-color: var(--bg-card);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nexus-card-game:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.nexus-card-game-img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  display: block;
+}
+
+.nexus-card-game-info {
+  padding: 8px 10px;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
-.match-market-count {
+.nexus-card-game-title {
   font-size: 11px;
-  color: var(--emw--color-gray-150);
-  margin-top: 4px;
+  font-weight: 800;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nexus-card-game-provider {
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+/* Banners */
+.nexus-banner-item {
+  position: relative;
+  height: 110px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  background-color: #020931;
+  border: 1.5px solid rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.nexus-banner-item:hover {
+  transform: scale(1.02);
+}
+
+.nexus-banner-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Buttons */
+.nexus-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.nexus-btn-primary,
+.nexus-btn-cyan {
+  background-color: var(--accent-cyan);
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(29, 78, 216, 0.3);
+}
+
+.nexus-btn-primary:hover,
+.nexus-btn-cyan:hover {
+  filter: brightness(1.1);
+}
+
+.nexus-btn-purple {
+  background-color: var(--accent-purple);
+  color: #ffffff;
+  box-shadow: 0 0 8px rgba(139, 92, 246, 0.4);
+}
+
+.nexus-btn-purple:hover {
+  filter: brightness(1.1);
+}
+
+.nexus-btn-outline {
+  background-color: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
+}
+
+.nexus-btn-outline:hover {
+  background-color: var(--glass-bg);
+}
+
+.nexus-btn-join {
+  background: transparent;
+  color: var(--text-main);
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nexus-btn-join:hover {
+  background-color: var(--glass-bg);
+}
+
+.nexus-btn-login {
+  background: var(--accent-cyan);
+  color: #FFFFFF;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(29, 78, 216, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.nexus-btn-login:hover {
+  filter: brightness(1.1);
+}
+
+.nexus-btn-deposit {
+  background: var(--accent-purple);
+  color: #ffffff;
+  border: none;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 8px rgba(139, 92, 246, 0.4);
+}
+
+.nexus-btn-deposit:hover {
+  filter: brightness(1.1);
+}
+
+.nexus-btn-logout {
+  background: transparent;
+  color: var(--text-muted);
+  padding: 8px 12px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nexus-btn-logout:hover {
+  color: var(--text-main);
+}
+
+.nexus-btn-outline:hover {
+  background-color: var(--glass-bg);
+}
+
+.nexus-btn-icon {
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.nexus-btn-icon:hover {
+  color: var(--text-main);
+}
+
+/* Form Inputs, Select, Search */
+.nexus-input {
+  width: 100%;
+  padding: 10px 12px;
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+.nexus-input:focus {
+  border-color: var(--accent-purple);
+}
+
+.nexus-input-cyan:focus {
+  border-color: var(--accent-cyan);
+}
+
+.nexus-select {
+  width: 100%;
+  padding: 10px 12px;
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+.nexus-select:focus {
+  border-color: var(--accent-purple);
+}
+
+.nexus-select-cyan:focus {
+  border-color: var(--accent-cyan);
+}
+
+.nexus-search-bar {
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.nexus-search-bar-input {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  font-size: 13px;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* Badges */
+.nexus-badge {
+  background-color: var(--accent-purple);
+  color: #ffffff;
+  font-size: 8px;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 4px;
   display: inline-block;
+  text-transform: uppercase;
+}
+
+/* Carousel */
+.nexus-carousel {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--glass-border);
+}
+
+.nexus-carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.nexus-carousel-btn:hover {
+  background-color: var(--bg-base);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.nexus-carousel-btn-left {
+  left: 12px;
+}
+
+.nexus-carousel-btn-right {
+  right: 12px;
+}
+
+/* Header & Navigation */
+.nexus-header {
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 0 24px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.nexus-header-logo {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--text-main);
+  letter-spacing: -1px;
   cursor: pointer;
 }
 
-.match-market-count:hover {
-  color: var(--emw--color-primary);
+.nexus-header-logo span {
+  color: var(--accent-cyan);
+  text-shadow: 0 0 10px rgba(6, 182, 212, 0.6);
 }
 
-.odds-cell {
-  padding: 8px;
-  text-align: center;
+.nexus-header-nav {
+  display: flex;
+  height: 100%;
+  align-items: center;
 }
 
-.odds-grid-1x2 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+.nexus-nav-item {
+  padding: 0 16px;
+  height: 100%;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background-color: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.nexus-nav-item:hover {
+  color: var(--text-main);
+}
+
+.nexus-nav-item.active {
+  color: var(--accent-cyan);
+  border-bottom: 3px solid var(--accent-cyan);
+  text-shadow: 0 0 8px rgba(6, 182, 212, 0.4);
+}
+
+.nexus-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nexus-user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: #ffffff;
+}
+
+.nexus-username-badge {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
   gap: 4px;
 }
 
-.odds-grid-ou, .odds-grid-btts {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+.nexus-balance-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.nexus-balance-amount {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--accent-cyan);
+}
+
+/* Sidebar */
+.nexus-sidebar {
+  width: 260px;
+  background-color: var(--bg-base);
+  border-right: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 70px);
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.nexus-sidebar-section {
+  padding: 0 16px 16px 16px;
+}
+
+.nexus-sidebar-title {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+.nexus-sidebar-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  width: 100%;
+}
+
+.nexus-sidebar-btn:hover {
+  background-color: var(--glass-border);
+  color: var(--accent-cyan);
+  border-color: transparent;
+}
+
+.nexus-sidebar-league-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: transparent;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  width: 100%;
+}
+
+.nexus-sidebar-league-btn:hover {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+}
+
+.nexus-sidebar-league-btn.active {
+  background-color: var(--glass-bg);
+  color: var(--accent-cyan);
+  border: 1px solid var(--accent-cyan);
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.1);
+}
+
+.nexus-sidebar-league-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--glass-border);
+}
+
+.nexus-sidebar-league-icon span {
+  font-size: 8px;
+}
+
+.nexus-sidebar-help-section {
+  padding: 24px 16px;
+  border-top: 1px solid var(--glass-border);
+  margin-top: auto;
+}
+
+.nexus-sidebar-help-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: color 0.2s ease;
+}
+
+.nexus-sidebar-help-btn:hover {
+  color: var(--accent-cyan);
+}
+
+/* Footer Compliance & Payments */
+.nexus-footer {
+  background-color: var(--bg-base);
+  border-top: 1px solid var(--glass-border);
+  padding: 40px 24px;
+  margin-top: auto;
+}
+
+.nexus-footer-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.nexus-footer-links-grid {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.nexus-footer-col {
+  flex: 1;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+}
+
+.nexus-footer-col-title {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.nexus-footer-links-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+}
+
+.nexus-footer-link {
+  color: var(--text-main);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  font-weight: 600;
+}
+
+.nexus-footer-link:hover {
+  color: var(--accent-cyan);
+}
+
+/* Clean transparency instead of the ugly dusty filter */
+.nexus-footer-link span {
+  font-size: 14px;
+  opacity: 0.55;
+  filter: none;
+  /* Removes the dusty grey look */
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+/* Brings full color back and adds a slight pop on hover */
+.nexus-footer-link:hover span {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+.nexus-footer-compliance-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-top: 1px solid var(--glass-border);
+  padding-top: 32px;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.nexus-footer-compliance-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+}
+
+.nexus-footer-compliance-title {
+  color: var(--text-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.nexus-footer-payments-list {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nexus-footer-visa {
+  color: #00579F;
+  font-weight: 900;
+  font-size: 24px;
+  font-style: italic;
+}
+
+.nexus-footer-mastercard {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nexus-footer-mastercard-icon {
+  display: flex;
+  position: relative;
+  width: 32px;
+  height: 20px;
+}
+
+.nexus-footer-mc-red {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #EB001B;
+  position: absolute;
+  left: 0;
+}
+
+.nexus-footer-mc-orange {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #F79E1B;
+  position: absolute;
+  right: 0;
+  opacity: 0.9;
+}
+
+.nexus-footer-mc-label {
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: lowercase;
+}
+
+.nexus-footer-trust-payments {
+  background-color: var(--bg-card);
+  border-radius: 6px;
+  padding: 8px 14px;
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--glass-border);
+}
+
+.nexus-footer-trustly {
+  color: #00D161;
+  font-weight: 900;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
   gap: 4px;
 }
 
-.odds-btn {
-  background-color: var(--odds-btn-bg);
-  border: 1px solid var(--odds-btn-border);
+.nexus-footer-compliance-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nexus-footer-compliance-row-top {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nexus-footer-ibas {
+  background-color: var(--bg-card);
+  padding: 8px 16px;
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  font-weight: 900;
+  font-size: 12px;
+  border-radius: 6px;
+  letter-spacing: 2px;
+}
+
+.nexus-footer-gamcare {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nexus-footer-gamcare-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--text-main);
+  color: var(--bg-base);
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.nexus-footer-gamcare-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.nexus-footer-gamcare-name {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--text-main);
+}
+
+.nexus-footer-gamcare-desc {
+  font-size: 9px;
+  color: #5b82a3;
+}
+
+.nexus-footer-gamble-aware {
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+}
+
+.nexus-footer-gamble-aware span {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.nexus-footer-compliance-row-bottom {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nexus-footer-gamstop {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nexus-footer-gamstop-label {
+  font-size: 9px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.nexus-footer-18plus {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 12px;
+  color: var(--text-main);
+}
+
+.nexus-footer-legal-row {
+  display: flex;
+  gap: 60px;
+  justify-content: space-between;
+  border-top: 1px solid var(--glass-border);
+  padding-top: 32px;
+  flex-wrap: nowrap;
+}
+
+.nexus-footer-legal-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-size: 11px;
+}
+
+.nexus-footer-legal-text p {
+  margin: 0;
+}
+
+.nexus-footer-legal-text strong {
+  color: var(--text-main);
+}
+
+.nexus-footer-legal-text a {
+  color: var(--accent-cyan);
+  text-decoration: underline;
+}
+
+.nexus-footer-app-box {
+  width: 320px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: var(--bg-card);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+}
+
+.nexus-footer-app-title {
+  font-weight: 900;
+  color: var(--text-main);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.nexus-footer-app-desc {
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.nexus-footer-app-links {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.nexus-footer-app-btn {
+  flex: 1;
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
   border-radius: 4px;
-  padding: 6px 4px;
+  padding: 8px 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  transition: all 0.2s;
+  font-size: 9px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.2s ease;
 }
 
-.odds-btn:hover {
-  border-color: var(--emw--color-primary);
-  background-color: rgba(3, 26, 154, 0.04);
+.nexus-footer-app-btn:hover {
+  border-color: var(--accent-cyan);
 }
 
-.odds-btn.active {
-  background-color: var(--odds-btn-active-bg);
-  border-color: #e5b204;
-}
-
-.odds-label {
-  font-size: 8px;
-  color: var(--emw--color-gray-150);
+.nexus-footer-app-btn span {
+  font-size: 7px;
+  opacity: 0.6;
   text-transform: uppercase;
 }
 
-.odds-value {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--emw--color-black);
+.nexus-footer-app-ratings {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--glass-border);
+  padding-top: 12px;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
 }
 
-/* Odds button details inside slip */
-.odds-btn.active .odds-value {
-  color: var(--emw--color-black);
+.nexus-footer-app-ratings span:last-child {
+  color: var(--text-main);
+  font-weight: 900;
+  letter-spacing: 0.2px;
 }
 
 /* Modals */
-.modal-overlay {
+.nexus-modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0,0,0,0.6);
-  z-index: 1000;
+  background-color: rgba(15, 23, 42, 0.8);
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  z-index: 1000;
   backdrop-filter: blur(4px);
 }
 
-.modal-container {
-  background-color: var(--emw--color-primary);
-  color: var(--emw--color-white);
-  width: 90%;
-  max-width: 420px;
+.nexus-modal-container {
+  background-color: var(--bg-card);
   border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
   overflow: hidden;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
-  animation: modalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: modalSlideIn 0.3s ease-out;
+  box-sizing: border-box;
 }
 
-@keyframes modalFadeIn {
-  from { opacity: 0; transform: scale(0.95) translateY(10px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
+.nexus-modal-container-padding {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-/* Footer Layout Styles */
-.footer-container {
-  background-color: #031473;
-  color: #ffffff;
-  padding: 40px 24px;
+@keyframes modalSlideIn {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.nexus-modal-header {
+  background-color: rgba(255, 255, 255, 0.02);
+  color: var(--text-main);
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.nexus-modal-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--accent-purple);
+  letter-spacing: 0.5px;
+}
+
+.nexus-modal-title-cyan {
+  color: var(--accent-cyan);
+}
+
+.nexus-modal-close-btn {
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+  font-size: 24px;
+  line-height: 1;
+  padding: 0;
+}
+
+.nexus-modal-close-btn:hover {
+  color: #FF2925;
+}
+
+.nexus-modal-form {
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nexus-modal-form-inline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nexus-modal-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+/* Alert Boxes */
+.nexus-alert {
+  display: flex;
+  gap: 10px;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 11px;
+  line-height: 1.4;
+  box-sizing: border-box;
+}
+
+.nexus-alert-info {
+  background-color: rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  color: var(--text-main);
+}
+
+.nexus-alert-error {
+  background-color: rgba(255, 41, 37, 0.08);
+  border: 1px solid rgba(255, 41, 37, 0.3);
+  color: #FF2925;
+  font-weight: 700;
   font-size: 12px;
-  border-top: 4px solid var(--emw--color-primary);
-  margin-top: auto;
-  border-radius: var(--emw--border-radius);
-  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 }
 
-.footer-content {
-  max-width: 1400px;
-  margin: 0 auto;
+.nexus-alert-success {
+  background-color: rgba(35, 176, 78, 0.08);
+  border: 1px solid rgba(35, 176, 78, 0.3);
+  color: #23b04e;
+  font-weight: 700;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Betslip and History */
+.nexus-betslip-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-left: 1px solid var(--glass-border);
+  background-color: var(--bg-card);
+}
+
+.nexus-betslip-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.nexus-betslip-tab-btn {
+  flex: 1;
+  padding: 16px 0;
+  font-size: 12px;
+  font-weight: 900;
+  text-align: center;
+  text-transform: uppercase;
+  background-color: transparent;
+  color: var(--text-muted);
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.5px;
+}
+
+.nexus-betslip-tab-btn:hover {
+  color: var(--text-main);
+}
+
+.nexus-betslip-tab-btn.active {
+  color: var(--accent-cyan);
+  border-bottom-color: var(--accent-cyan);
+}
+
+.nexus-betslip-content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.nexus-betslip-empty {
+  text-align: center;
+  padding: 40px 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.nexus-betslip-empty strong {
+  color: var(--text-main);
+}
+
+.nexus-betslip-item {
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 12px;
+  background-color: var(--bg-base);
+  position: relative;
+}
+
+.nexus-betslip-item-remove {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.nexus-betslip-item-remove:hover {
+  color: #FF2925;
+}
+
+.nexus-betslip-item-meta {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.nexus-betslip-item-odds {
+  font-size: 12px;
+  font-weight: 800;
+  padding-right: 20px;
+  margin-top: 4px;
+  color: var(--text-main);
+}
+
+.nexus-betslip-item-odds span {
+  color: var(--accent-cyan);
+}
+
+.nexus-betslip-item-teams {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.nexus-betslip-accumulator {
+  background-color: rgba(255, 255, 255, 0.02);
+  padding: 12px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--glass-border);
+}
+
+.nexus-betslip-accumulator span:first-child {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.nexus-betslip-accumulator span:last-child {
+  font-size: 14px;
+  font-weight: 950;
+  color: var(--accent-cyan);
+}
+
+.nexus-betslip-quick-stake-grid {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.nexus-betslip-quick-stake-btn {
+  flex: 1;
+  background-color: var(--bg-base);
+  border: 1px solid var(--glass-border);
+  padding: 6px 0;
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 6px;
+  color: var(--accent-cyan);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nexus-betslip-quick-stake-btn:hover {
+  border-color: var(--accent-cyan);
+}
+
+.nexus-betslip-financials {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.nexus-betslip-return-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 10px;
+  color: var(--text-main);
+}
+
+.nexus-betslip-return-amount {
+  font-weight: 950;
+  color: var(--accent-cyan);
+}
+
+.nexus-betslip-history-item {
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 12px;
+  background-color: var(--bg-base);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.nexus-betslip-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.nexus-betslip-history-time {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.nexus-betslip-history-status {
+  font-size: 9px;
+  font-weight: 900;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.nexus-betslip-history-status.won {
+  color: #23b04e;
+  background-color: rgba(35, 176, 78, 0.1);
+  border: 1.5px solid #23b04e;
+}
+
+.nexus-betslip-history-status.lost {
+  color: #FF2925;
+  background-color: rgba(255, 41, 37, 0.1);
+  border: 1.5px solid #FF2925;
+}
+
+.nexus-betslip-history-status.open {
+  color: var(--accent-cyan);
+  background-color: rgba(6, 182, 212, 0.1);
+  border: 1.5px solid var(--accent-cyan);
+}
+
+.nexus-betslip-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nexus-betslip-history-selection {
+  font-size: 11px;
+  color: var(--text-main);
+}
+
+.nexus-betslip-history-selection-title {
+  font-weight: 800;
+}
+
+.nexus-betslip-history-selection-title span {
+  color: var(--accent-cyan);
+}
+
+.nexus-betslip-history-selection-desc {
+  color: var(--text-muted);
+  font-size: 10px;
+  margin-top: 2px;
+}
+
+.nexus-betslip-history-financials {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--glass-border);
+  font-size: 11px;
+  color: var(--text-main);
+}
+
+.nexus-betslip-history-financials strong {
+  color: var(--text-main);
+}
+
+.nexus-betslip-history-financials .accent {
+  color: var(--accent-cyan);
+}
+
+/* SportsTabs Styling */
+.nexus-sportstabs-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-base);
+  flex-shrink: 0;
+}
+
+.nexus-sportstabs-row {
+  position: relative;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.nexus-sportstabs-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 0 16px;
+}
+
+.nexus-sportstabs-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.nexus-sport-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 76px;
+  max-width: 76px;
+  height: 76px;
+  border-radius: 12px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.nexus-sport-tab:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-cyan);
+}
+
+.nexus-sport-tab.active {
+  background-color: var(--accent-cyan);
+  border: none;
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.5);
+  transform: translateY(-2px);
+}
+
+.nexus-sport-tab-label {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--text-muted);
+  width: 90%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+.nexus-sport-tab.active .nexus-sport-tab-label {
+  color: #FFFFFF;
+}
+
+.nexus-sport-tab-icon {
+  opacity: 0.7;
+  transition: all 0.3s;
+}
+
+.nexus-sport-tab.active .nexus-sport-tab-icon {
+  filter: brightness(0);
+  opacity: 1;
+}
+
+.nexus-countries-row {
+  position: relative;
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.nexus-countries-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 12px 16px;
+}
+
+.nexus-countries-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.nexus-country-tab {
+  padding: 8px 18px;
+  border-radius: 30px;
+  background-color: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--glass-border);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.nexus-country-tab:hover {
+  border-color: var(--accent-cyan);
+  color: var(--text-main);
+}
+
+.nexus-country-tab.active {
+  background-color: var(--accent-cyan);
+  /* This pulls your new Royal Blue */
+  color: #FFFFFF;
+  border: none;
+  box-shadow: 0 4px 10px rgba(29, 78, 216, 0.3);
+  /* Smooth blue shadow */
+}
+
+.nexus-time-strips {
+  display: flex;
+  gap: 28px;
+  background-color: var(--bg-base);
+  padding: 0 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nexus-time-strips::-webkit-scrollbar {
+  display: none;
+}
+
+.nexus-time-tab {
+  padding: 16px 0;
+  background-color: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  cursor: pointer;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+
+.nexus-time-tab:hover {
+  color: var(--text-main);
+}
+
+.nexus-time-tab.active {
+  color: var(--accent-cyan);
+  font-weight: 800;
+  border-bottom-color: var(--accent-cyan);
+}
+
+.nexus-live-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--accent-cyan);
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 8px var(--accent-cyan);
+}
+
+/* MatchesList Styling */
+.nexus-matches-empty {
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nexus-matches-empty .title {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.nexus-matches-empty .desc {
+  font-size: 13px;
+}
+
+.nexus-matches-container {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nexus-league-card {
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.nexus-league-header {
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--glass-border);
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.nexus-league-header h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--text-main);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.nexus-match-row {
   display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 32px;
+  grid-template-columns: 80px 1fr auto;
+  padding: 16px;
+  border-bottom: 1px solid var(--glass-border);
+  align-items: center;
+  gap: 16px;
+}
+
+.nexus-match-row.last {
+  border-bottom: none;
+}
+
+.nexus-match-time-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.nexus-match-time-col .time {
+  color: var(--accent-cyan);
+}
+
+.nexus-match-time-col .period {
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.nexus-match-teams-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nexus-match-teams-col .team-row {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 800;
+  color: var(--text-main);
+  font-size: 13px;
+}
+
+.nexus-match-teams-col .team-row .score {
+  color: var(--accent-cyan);
+}
+
+.nexus-runners-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 220px;
+}
+
+.nexus-runner-btn {
+  width: 100%;
+  background-color: var(--bg-base);
+  color: var(--accent-purple);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.nexus-runner-btn:hover {
+  border-color: var(--accent-purple);
+}
+
+.nexus-runner-btn.active {
+  background-color: var(--accent-purple);
+  color: #ffffff;
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.4);
+}
+
+.nexus-odds-btn {
+  background-color: var(--bg-base);
+  color: var(--accent-cyan);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 12px 20px;
+  min-width: 65px;
+  font-weight: 900;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nexus-odds-btn:hover {
+  border-color: var(--accent-cyan);
+}
+
+.nexus-odds-btn.active {
+  background-color: var(--accent-cyan);
+  color: #FFFFFF;
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.4);
+}
+
+/* Modals & AuthModal Styling */
+.nexus-modal-tab-btn {
+  font-size: 18px;
+  font-weight: 900;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  padding-bottom: 4px;
+  transition: all 0.2s ease;
+}
+
+.nexus-modal-tab-btn:hover {
+  color: var(--text-main);
+}
+
+.nexus-modal-tab-btn.active {
+  color: var(--accent-cyan);
+  border-bottom-color: var(--accent-cyan);
+}
+
+.nexus-modal-sub-title {
+  font-size: 12px;
+  color: var(--accent-purple);
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-top: 8px;
+  letter-spacing: 0.5px;
+}
+
+.nexus-modal-limits-box {
+  background: rgba(255, 255, 255, 0.02);
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+  box-sizing: border-box;
+}
+
+.nexus-input-sm {
+  padding: 6px 8px !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+  margin-top: 2px;
+}
+
+.nexus-select-sm {
+  padding: 6px 8px !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+  margin-top: 2px;
+}
+
+/* Unified Modal Headers & Alert Infos */
+.nexus-modal-header {
+  background-color: rgba(255, 255, 255, 0.02);
+  color: var(--text-main);
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.nexus-modal-close-btn {
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  transition: color 0.2s ease;
+}
+
+.nexus-modal-close-btn:hover {
+  color: #FF2925;
+}
+
+.nexus-alert-info {
+  background-color: rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  color: var(--text-main);
+}
+
+/* LiveMatchList Styling */
+.nexus-live-odds-btn {
+  flex: 1;
+  height: 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.nexus-live-odds-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.3;
+}
+
+.nexus-live-odds-btn:hover:not(:disabled) {
+  border-color: var(--accent-cyan);
+}
+
+.nexus-live-odds-btn.active {
+  background-color: var(--accent-cyan);
+  color: #FFFFFF;
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.4);
+}
+
+.nexus-live-odds-btn .label {
+  font-size: 8px;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.nexus-live-odds-btn.active .label {
+  color: #FFFFFF;
+}
+
+.nexus-live-odds-btn .val {
+  font-size: 11px;
+  color: var(--accent-cyan);
+  font-weight: 900;
+  margin-top: 1px;
+}
+
+.nexus-live-odds-btn.active .val {
+  color: #FFFFFF;
+}
+
+.nexus-live-empty-state {
+  background-color: var(--bg-card);
+  padding: 36px;
+  text-align: center;
+  border-radius: 8px;
+  color: var(--text-muted);
+  border: 1.5px dashed var(--glass-border);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.nexus-live-matches-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  font-family: var(--emw--font-family, sans-serif);
+  color: var(--text-main);
+}
+
+.nexus-live-league-header {
+  background-color: rgba(255, 255, 255, 0.02);
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease;
+}
+
+.nexus-live-league-header:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.nexus-live-league-header span {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.nexus-live-league-header .arrow {
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+}
+
+.nexus-live-col-headers {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) 1.2fr 0.9fr 0.9fr 80px;
+  gap: 12px;
+  padding: 8px 16px 4px 16px;
+  border-bottom: 1px solid var(--glass-border);
+  background-color: rgba(0, 0, 0, 0.15);
+  font-size: 9px;
+  font-weight: 900;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.nexus-live-match-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) 1.2fr 0.9fr 0.9fr 80px;
+  gap: 12px;
+  padding: 12px 16px;
+  align-items: center;
+  transition: background-color 0.15s ease;
+}
+
+.nexus-live-match-row:hover {
+  background-color: rgba(255, 255, 255, 0.01);
+}
+
+.nexus-live-info-col {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.nexus-live-info-col .time-box {
+  display: flex;
+  flex-direction: column;
+  min-width: 60px;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--accent-cyan);
+  line-height: 1.2;
+}
+
+.nexus-live-info-col .time-box .period {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.nexus-live-info-col .teams-box {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.nexus-live-info-col .teams-box .team-names {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nexus-live-info-col .teams-box .team-names span {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.nexus-live-info-col .teams-box .scores {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  margin-right: 8px;
+}
+
+.nexus-live-info-col .teams-box .scores span {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--accent-cyan);
+}
+
+.nexus-live-extra-markets {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding-right: 4px;
+}
+
+/* In-Play Region Filters Styling */
+.nexus-live-regions-scroll {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 4px;
+  scroll-behavior: smooth;
+  width: 100%;
+  align-items: center;
+  scrollbar-width: none;
+}
+
+.nexus-live-regions-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.nexus-region-tab {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  height: 32px;
+  border-radius: 30px;
+  background-color: var(--bg-card);
+  color: var(--text-muted);
+  border: 1px solid var(--glass-border);
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.nexus-region-tab:hover {
+  border-color: var(--accent-cyan);
+  color: var(--text-main);
+}
+
+.nexus-region-tab.active {
+  background-color: var(--accent-cyan);
+  color: #FFFFFF;
+  border: none;
+  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+}
+
+.nexus-region-tab-flag {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 6px;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  display: block;
+}
+
+.nexus-region-tab.active .nexus-region-tab-flag {
+  border-color: #FFFFFF;
+}
+
+/* In-Play Sports Tabs Styling */
+.nexus-live-sports-wrapper {
+  position: relative;
   width: 100%;
 }
 
-@media (max-width: 900px) {
-  .footer-content {
-    grid-template-columns: 1fr;
-    gap: 24px;
+.nexus-live-sports-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+
+.nexus-live-sports-arrow.left {
+  left: 8px;
+}
+
+.nexus-live-sports-arrow.right {
+  right: 8px;
+}
+
+.nexus-live-sports-arrow:hover {
+  transform: translateY(-50%) scale(1.1) !important;
+}
+
+.nexus-live-sports-scroll {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 12px 4px;
+  scroll-behavior: smooth;
+  width: 100%;
+  scrollbar-width: none;
+}
+
+.nexus-live-sports-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.nexus-live-sport-tab {
+  flex-shrink: 0;
+  width: 85px;
+  height: 85px;
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  padding: 8px;
+  gap: 8px;
+}
+
+.nexus-live-sport-tab:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.nexus-live-sport-tab.active {
+  background-color: var(--accent-cyan);
+  color: #FFFFFF;
+  border: none;
+  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.4);
+  transform: translateY(-2px) scale(1.02);
+}
+
+.nexus-live-sport-tab.active:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.nexus-live-sport-tab img {
+  width: 22px;
+  height: 22px;
+  filter: brightness(0) invert(1);
+  display: block;
+}
+
+.nexus-live-sport-tab.active img {
+  filter: brightness(0);
+}
+
+.nexus-live-sport-tab .label {
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center;
+  line-height: 1.2;
+  white-space: normal;
+  word-wrap: break-word;
+  max-width: 100%;
+  user-select: none;
+}
+
+.nexus-live-sport-tab .badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #FF2925;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 900;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  border: 2px solid var(--bg-base);
+  pointer-events: none;
+}
+
+/* Casino Page Styling */
+.nexus-casino-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  background-color: var(--bg-base);
+}
+
+.nexus-casino-carousel {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--glass-border);
+}
+
+.nexus-casino-carousel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nexus-casino-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.nexus-casino-carousel-arrow:hover {
+  background-color: var(--bg-base);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.nexus-casino-carousel-arrow.left {
+  left: 12px;
+}
+
+.nexus-casino-carousel-arrow.right {
+  right: 12px;
+}
+
+.nexus-casino-categories {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.nexus-casino-categories::-webkit-scrollbar {
+  display: none;
+}
+
+.nexus-casino-category-btn {
+  padding: 8px 16px;
+  border-radius: 30px;
+  background-color: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 900;
+  border: 1px solid var(--glass-border);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.nexus-casino-category-btn:hover {
+  border-color: var(--accent-cyan);
+  color: var(--text-main);
+}
+
+.nexus-casino-category-btn.active {
+  background-color: var(--accent-cyan);
+  color: #FFFFFF;
+  border: none;
+}
+
+.nexus-casino-search-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.nexus-casino-search-bar .nexus-search-input-wrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-card);
+  border-radius: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--glass-border);
+}
+
+.nexus-casino-search-bar .nexus-search-input-wrapper .icon {
+  color: var(--text-muted);
+  margin-right: 10px;
+}
+
+.nexus-casino-search-bar .nexus-search-input-wrapper input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 13px;
+  color: var(--text-main);
+  background-color: transparent;
+}
+
+.nexus-casino-random-btn {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+}
+
+.nexus-casino-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nexus-casino-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 8px;
+}
+
+.nexus-casino-section-header .title {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--text-main);
+  text-transform: uppercase;
+}
+
+.nexus-casino-section-header .show-all {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-purple);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.nexus-casino-section-header .show-all:hover {
+  color: var(--accent-cyan);
+}
+
+.nexus-casino-games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 14px;
+}
+
+.nexus-casino-game-card {
+  position: relative;
+  background-color: var(--bg-card);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nexus-casino-game-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.nexus-casino-game-card .new-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background-color: var(--accent-purple);
+  color: #ffffff;
+  font-size: 8px;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+.nexus-casino-game-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  display: block;
+}
+
+.nexus-casino-game-card .info {
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nexus-casino-game-card .info .title {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nexus-casino-game-card .info .provider {
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+.nexus-casino-seo {
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  padding: 28px;
+  border: 1px solid var(--glass-border);
+  color: var(--text-muted);
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.nexus-casino-seo h2 {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--text-main);
+  margin-bottom: 12px;
+}
+
+.nexus-casino-seo h3 {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+/* In-Play Page Styling */
+.nexus-inplay-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  font-family: var(--emw--font-family, sans-serif);
+}
+
+.nexus-inplay-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 8px;
+  margin-top: 8px;
+}
+
+.nexus-inplay-header .title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nexus-inplay-header h1 {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.nexus-live-pulse-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background-color: rgba(188, 19, 254, 0.1);
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--accent-purple);
+}
+
+.nexus-live-pulse-badge .dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--accent-purple);
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse 1.8s infinite ease-in-out;
+}
+
+.nexus-live-pulse-badge .label {
+  color: var(--accent-purple);
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Promotions Page Styling */
+.nexus-promotions-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  padding-bottom: 40px;
+  background-color: var(--bg-base);
+}
+
+.nexus-promotions-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 12px;
+  margin-top: 10px;
+}
+
+.nexus-promotions-header .icon-wrapper {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-purple);
+}
+
+.nexus-promotions-header h1 {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--text-main);
+  margin: 0;
+  text-transform: capitalize;
+}
+
+.nexus-promotions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.nexus-promo-card {
+  position: relative;
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nexus-promo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.nexus-promo-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.nexus-promo-card .terms-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(15, 23, 42, 0.85);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.nexus-promo-card .terms-overlay p {
+  color: var(--text-main);
+  font-size: 11px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.nexus-promo-card .info-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(4px);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--glass-border);
+}
+
+/* Tournaments Page Styling */
+.nexus-tournaments-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  background-color: var(--bg-base);
+}
+
+.nexus-tournaments-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 12px;
+}
+
+.nexus-tournament-tab-btn {
+  padding: 8px 24px;
+  border-radius: 30px;
+  background-color: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 900;
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+}
+
+.nexus-tournament-tab-btn:hover {
+  border-color: var(--accent-cyan);
+  color: var(--text-main);
+}
+
+.nexus-tournament-tab-btn.active {
+  background-color: var(--accent-cyan);
+  color: #FFFFFF;
+  border: none;
+}
+
+.nexus-tournaments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nexus-tournament-card {
+  background-color: var(--bg-card);
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.nexus-tournament-card .left-block {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nexus-tournament-card .icon-wrapper {
+  background-color: var(--bg-base);
+  padding: 12px;
+  border-radius: 50%;
+  color: var(--accent-purple);
+}
+
+.nexus-tournament-card .details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nexus-tournament-card .name {
+  font-weight: 900;
+  font-size: 14px;
+  color: var(--text-main);
+}
+
+.nexus-tournament-card .meta {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.nexus-tournament-card .meta strong {
+  color: var(--accent-cyan);
+}
+
+.nexus-tournament-card .btn-group {
+  display: flex;
+  gap: 8px;
+}
+
+.nexus-tournaments-empty {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 900;
+  margin-top: 40px;
+  padding: 40px;
+  background-color: var(--bg-card);
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+}
+
+/* ==========================================
+   LIGHT THEME ICON FIXES
+   ========================================== */
+
+/* 1. Main Sports Tabs (Home Page) */
+.nexus-sport-tab img,
+.nexus-sport-tab-icon,
+.nexus-sport-tab div>img {
+  /* Turns inactive icons black/dark gray for the white cards */
+  filter: brightness(0) !important;
+  opacity: 0.6 !important;
+}
+
+.nexus-sport-tab.active img,
+.nexus-sport-tab.active .nexus-sport-tab-icon,
+.nexus-sport-tab.active div>img {
+  /* Turns active icons white for the blue cards */
+  filter: brightness(0) invert(1) !important;
+  opacity: 1 !important;
+}
+
+.nexus-sport-tab.active .nexus-sport-tab-label,
+.nexus-sport-tab.active span {
+  /* Turns active text white for contrast */
+  color: #FFFFFF !important;
+}
+
+/* 2. In-Play Live Sports Tabs */
+.nexus-live-sport-tab img {
+  filter: brightness(0) !important;
+  opacity: 0.6 !important;
+}
+
+.nexus-live-sport-tab.active img {
+  filter: brightness(0) invert(1) !important;
+  opacity: 1 !important;
+}
+
+.nexus-live-sport-tab.active .label {
+  color: #FFFFFF !important;
+}
+
+/* ==========================================
+   GLOBAL LOADING SCREEN & ANIMATIONS
+   ========================================== */
+
+.nexus-loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+
+  /* The Glassmorphism Magic */
+  background-color: rgba(241, 245, 249, 0.6);
+  /* Semi-transparent Light Theme Base */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  /* Safari support */
+}
+
+.nexus-spinner-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.nexus-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--glass-border);
+  border-top-color: var(--accent-cyan);
+  border-radius: 50%;
+  animation: nexus-spin 1s linear infinite;
+}
+
+.nexus-loading-logo {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--text-main);
+  letter-spacing: 1px;
+  animation: nexus-pulse 1.5s ease-in-out infinite;
+  margin-top: 8px;
+}
+
+.nexus-loading-logo span {
+  color: var(--accent-cyan);
+}
+
+@keyframes nexus-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nexus-pulse {
+
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.98);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+/* ==========================================
+   USER PROFILE DROPDOWN MENU
+   ========================================== */
+
+.nexus-profile-dropdown-container {
+  position: relative;
+  display: inline-block;
+}
+
+.nexus-username-badge-btn {
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-main);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 12px;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.nexus-username-badge-btn:hover {
+  background-color: var(--bg-base);
+  border-color: var(--text-muted);
+}
+
+.nexus-profile-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 250px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.02);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: nexus-fade-in 0.15s ease-out;
+}
+
+@keyframes nexus-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nexus-dropdown-section {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.nexus-dropdown-section:last-child {
+  border-bottom: none;
+}
+
+/* Header Section */
+.nexus-dropdown-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+}
+
+.nexus-dropdown-username {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.nexus-dropdown-email {
+  font-size: 11px;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+/* Balance Section */
+.nexus-dropdown-balances {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nexus-dropdown-balance-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+}
+
+.nexus-dropdown-balance-label {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.nexus-dropdown-balance-value {
+  color: var(--text-main);
+  font-weight: 800;
+}
+
+.nexus-dropdown-balance-value.highlight {
+  color: var(--accent-cyan);
+}
+
+/* Action Links & Footer */
+.nexus-dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+  box-sizing: border-box;
+}
+
+.nexus-dropdown-item:hover {
+  background-color: var(--bg-base);
+  color: var(--text-main);
+}
+
+/* Footer Section specific spacing */
+.nexus-dropdown-footer {
+  padding: 4px 0;
+  background-color: var(--bg-base);
+  border-top: 1px solid var(--glass-border);
+}
+
+.nexus-dropdown-footer .nexus-dropdown-item {
+  color: var(--text-muted);
+}
+
+.nexus-dropdown-footer .nexus-dropdown-item:hover {
+  color: #DC2626; /* A clean red for log out */
+  background-color: rgba(220, 38, 38, 0.05);
+}
+
+/* Centered layout for dedicated pages */
+.nexus-page-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 70px);
+  background-color: var(--bg-base);
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN SYSTEM (MOBILE, TABLET, DESKTOP)
+   ========================================== */
+
+/* Hamburger menu button defaults */
+.nexus-hamburger-btn {
+  display: none;
+}
+
+/* Width settings for sidebars on desktop (> 1024px) */
+@media (min-width: 1025px) {
+  .nexus-sidebar {
+    width: 260px;
+    flex-shrink: 0;
+  }
+  .nexus-betslip-container {
+    width: 320px;
+    flex-shrink: 0;
+  }
+}
+
+/* Tablet (768px - 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .nexus-sidebar {
+    display: none !important;
+  }
+  .nexus-betslip-container {
+    width: 300px;
+    flex-shrink: 0;
+  }
+}
+
+/* Mobile (< 768px) */
+@media (max-width: 767px) {
+  /* Hide sidebars in the main grid flow */
+  .nexus-sidebar {
+    display: none !important;
+  }
+  .right-sidebar.nexus-betslip-container:not(.mobile-open) {
+    display: none !important;
+  }
+  .nexus-header-nav {
+    display: none !important;
+  }
+  
+  .nexus-hamburger-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-main);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+  }
+  .nexus-hamburger-btn:hover {
+    background-color: var(--bg-base);
+  }
+
+  /* Center Content takes 100% width with appropriate padding */
+  .center-area {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+
+  /* Responsive Auth containers on Mobile */
+  .nexus-modal-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto;
+    border-radius: 12px !important;
+  }
+  .nexus-modal-container-padding {
+    padding: 20px !important;
+  }
+  .nexus-page-container {
+    padding: 20px !important;
+  }
+}
+
+/* Mobile Drawer Overlay and Content */
+.nexus-mobile-drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.nexus-mobile-drawer-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nexus-mobile-drawer-content {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  max-width: 85%;
+  height: 100%;
+  background-color: var(--bg-card);
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+  z-index: 1501;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nexus-mobile-drawer-overlay.open .nexus-mobile-drawer-content {
+  transform: translateX(0);
+}
+
+.nexus-mobile-drawer-header {
+  padding: 16px;
+  border-bottom: 1px solid var(--glass-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--bg-card);
+}
+
+.nexus-mobile-drawer-title {
+  font-size: 14px;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+  letter-spacing: 0.5px;
+}
+
+.nexus-mobile-drawer-close {
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  color: var(--text-muted);
+  cursor: pointer;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.nexus-mobile-drawer-close:hover {
+  color: #FF2925;
+}
+
+/* Force Sidebar inside mobile drawer to fill container nicely */
+.nexus-mobile-drawer-content .nexus-sidebar {
+  display: flex !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-right: none;
+}
+
+/* Mobile Betslip Slide up & Backdrop styling */
+@media (max-width: 767px) {
+  .right-sidebar.nexus-betslip-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100% !important;
+    height: 80vh !important;
+    background-color: var(--bg-card) !important;
+    z-index: 1600 !important;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.2);
+    border-left: none !important;
+    border-top: 1.5px solid var(--glass-border);
+    display: flex !important; /* Force display when container has mobile-open */
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .right-sidebar.nexus-betslip-container.mobile-open {
+    transform: translateY(0);
+  }
+
+  /* Mobile Betslip Header Bar */
+  .nexus-betslip-mobile-header {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--glass-border);
+    background-color: var(--bg-card);
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+  }
+
+  .nexus-betslip-mobile-title {
+    font-size: 14px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--accent-cyan);
+    letter-spacing: 0.5px;
+  }
+
+  .nexus-betslip-mobile-close {
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    color: var(--text-muted);
+    cursor: pointer;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .nexus-betslip-mobile-close:hover {
+    color: #FF2925;
+  }
+
+  .nexus-betslip-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1550;
+    animation: nexus-fade-in 0.2s ease-out;
+  }
+}
+
+/* Hide mobile betslip header bar on desktop by default */
+.nexus-betslip-mobile-header {
+  display: none;
+}
+
+/* Floating Action Button (FAB) for Mobile Betslip */
+.nexus-mobile-betslip-fab {
+  display: none; /* Hidden on desktop/tablet */
+}
+
+@media (max-width: 767px) {
+  .nexus-mobile-betslip-fab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--accent-cyan);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 24px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 900;
+    text-transform: uppercase;
+    box-shadow: 0 8px 16px rgba(29, 78, 216, 0.4);
+    z-index: 1400;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+  }
+
+  .nexus-mobile-betslip-fab:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+  }
+
+  .nexus-mobile-betslip-fab .fab-counter {
+    background-color: #FF2925;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 900;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--accent-cyan);
   }
 }

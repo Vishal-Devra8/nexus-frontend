@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+axios.defaults.baseURL = 'http://localhost:5000';
 import { mockMatches } from './data/mockMatches';
 import Header from './components/Header';
 import SidebarLeft from './components/SidebarLeft';
@@ -8,7 +9,10 @@ import SportsTabs from './components/SportsTabs';
 import MatchesList from './components/MatchesList';
 import Betslip from './components/Betslip';
 import Footer from './components/Footer';
-import AuthModal from './components/AuthModal';
+import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
+import Login from './pages/Login';
+import Join from './pages/Join';
+import ForgotPassword from './pages/ForgotPassword';
 import RGModal from './components/RGModal';
 import InPlay from './pages/InPlay';
 import Casino from './pages/Casino';
@@ -16,10 +20,12 @@ import LiveCasino from './pages/LiveCasino';
 import Virtuals from './pages/Virtuals';
 import Tournaments from './pages/Tournaments';
 import Promotions from './pages/Promotions';
+import LoadingScreen from './components/LoadingScreen';
 
 export default function App() {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(localStorage.getItem('token') || null);
+  const [isAppLoading, setIsAppLoading] = useState(true);
 
   // Match and Filter State
   const [matches, setMatches] = useState([]);
@@ -35,9 +41,13 @@ export default function App() {
   const [selections, setSelections] = useState([]);
   const [userBets, setUserBets] = useState([]);
 
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
-  const [authModalMode, setAuthModalMode] = useState('login');
+  const navigate = useNavigate();
+  const location = useLocation();
+  const hideHeaderPaths = ['/login', '/join', '/forgot-password'];
+  const shouldShowHeader = !hideHeaderPaths.includes(location.pathname);
   const [isRGModalOpen, setIsRGModalOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isBetslipMobileOpen, setIsBetslipMobileOpen] = useState(false);
 
   useEffect(() => {
     if (token) {
@@ -46,7 +56,12 @@ export default function App() {
         .catch(() => {
           localStorage.removeItem('token');
           setToken(null);
+        })
+        .finally(() => {
+          setTimeout(() => setIsAppLoading(false), 1200);
         });
+    } else {
+      setTimeout(() => setIsAppLoading(false), 1200);
     }
   }, [token]);
 
@@ -76,17 +91,7 @@ export default function App() {
       }
     };
 
-    if (m.sport === 'Horse Racing') {
-      // Add dummy runners so the Horse Racing card has data to loop over
-      mapped.runners = m.runners && m.runners.length > 0 ? m.runners : [
-        { name: '1. Midnight Runner', odds: '3.50' },
-        { name: '2. Star Dash', odds: '4.20' },
-        { name: '3. Thunder Hooves', odds: '5.00' }
-      ];
-      mapped.countryFlag = m.countryFlag || '🇬🇧';
-      mapped.runnersCount = mapped.runners.length;
-      mapped.postTimeText = m.postTimeText || '14:00';
-    }
+
 
     return mapped;
   };
@@ -179,10 +184,49 @@ export default function App() {
     localStorage.setItem('token', data.token);
   };
 
+  const handleTabSelect = (tab) => {
+    if (tab && tab.toLowerCase() === 'e-sports') {
+      alert('E-Sports features are coming soon!');
+      if (activeMainTab !== 'Sports') {
+        setActiveMainTab('Sports');
+      }
+      return;
+    }
+
+    if (activeMainTab === tab) {
+      navigate('/');
+      const centerArea = document.querySelector('.center-area');
+      if (centerArea) {
+        centerArea.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
+
+    setIsAppLoading(true);
+    setTimeout(() => {
+      setActiveMainTab(tab);
+      navigate('/');
+      const centerArea = document.querySelector('.center-area');
+      if (centerArea) {
+        centerArea.scrollTo({ top: 0 });
+      }
+      setIsAppLoading(false);
+    }, 500);
+  };
+
   const handleLogout = () => {
-    setToken(null);
-    setUser(null);
-    localStorage.removeItem('token');
+    setIsAppLoading(true);
+    setTimeout(() => {
+      setToken(null);
+      setUser(null);
+      localStorage.removeItem('token');
+      navigate('/');
+      const centerArea = document.querySelector('.center-area');
+      if (centerArea) {
+        centerArea.scrollTo({ top: 0 });
+      }
+      setIsAppLoading(false);
+    }, 500);
   };
 
   const esportsMatches = [
@@ -226,106 +270,153 @@ export default function App() {
       const betsRes = await axios.get('/api/bets', { headers: { Authorization: `Bearer ${token}` } });
       setUserBets(betsRes.data);
       setSelections([]);
+      setIsBetslipMobileOpen(false);
       return res.data;
     } catch (err) { throw err; }
   };
 
-  const triggerAuthModal = (mode) => {
-    setAuthModalMode(mode);
-    setIsAuthModalOpen(true);
-  };
+
+
+
 
   return (
     <div className="app-container">
-      <Header
-        user={user}
-        onLoginClick={() => triggerAuthModal('login')}
-        onRegisterClick={() => triggerAuthModal('register')}
-        onLogout={handleLogout}
-        activeMainTab={activeMainTab}
-        onMainTabSelect={setActiveMainTab}
-      />
-
-      <main className="main-content">
-        <SidebarLeft
-          searchTerm={searchTerm}
-          onSearchChange={setSearchTerm}
-          activeLeague={activeLeague}
-          onLeagueSelect={(league) => {
-            setActiveLeague(league);
-            setActiveCountry('All'); // Reset country when a specific league is clicked
-            if (league) setActiveSport(league === 'NBA' ? 'Basketball' : 'Football');
-            setActiveMainTab('Sports');
-          }}
-          activeSport={activeSport}
-          onSportSelect={setActiveSport}
+      {isAppLoading && <LoadingScreen />}
+      {shouldShowHeader && (
+        <Header
+          user={user}
+          onLoginClick={() => navigate('/login')}
+          onRegisterClick={() => navigate('/join')}
+          onLogout={handleLogout}
           activeMainTab={activeMainTab}
-          onMainTabSelect={setActiveMainTab}
+          onMainTabSelect={handleTabSelect}
+          onMenuClick={() => setIsMobileMenuOpen(prev => !prev)}
         />
+      )}
 
-        <section className="center-area">
-          {(activeMainTab === 'Sports' || activeMainTab === 'E-Sports') && (
-            <>
-              <Banners onRGClick={() => {
-                if (!token) { triggerAuthModal('login'); }
+      {/* Mobile Drawer (visible on mobile only) */}
+      <div className={`nexus-mobile-drawer-overlay ${isMobileMenuOpen ? 'open' : ''}`} onClick={() => setIsMobileMenuOpen(false)}>
+        <div className="nexus-mobile-drawer-content" onClick={(e) => e.stopPropagation()}>
+          <div className="nexus-mobile-drawer-header">
+            <span className="nexus-mobile-drawer-title">Menu</span>
+            <button className="nexus-mobile-drawer-close" onClick={() => setIsMobileMenuOpen(false)}>&times;</button>
+          </div>
+          <SidebarLeft
+            searchTerm={searchTerm}
+            onSearchChange={setSearchTerm}
+            activeLeague={activeLeague}
+            onLeagueSelect={(league) => {
+              setActiveLeague(league);
+              setActiveCountry('All');
+              if (league) setActiveSport(league === 'NBA' ? 'Basketball' : 'Football');
+              handleTabSelect('Sports');
+              setIsMobileMenuOpen(false);
+            }}
+            activeSport={activeSport}
+            onSportSelect={(sport) => {
+              setActiveSport(sport);
+              setIsMobileMenuOpen(false);
+            }}
+            onTabSelect={(tab) => {
+              handleTabSelect(tab);
+              setIsMobileMenuOpen(false);
+            }}
+          />
+        </div>
+      </div>
+
+      <Routes>
+        <Route path="/login" element={
+          <Login onAuthSuccess={handleAuthSuccess} setIsAppLoading={setIsAppLoading} />
+        } />
+        <Route path="/join" element={
+          <Join setIsAppLoading={setIsAppLoading} />
+        } />
+        <Route path="/forgot-password" element={
+          <ForgotPassword />
+        } />
+        <Route path="/*" element={
+          <main className="main-content">
+            {activeMainTab === 'Sports' && (
+              <SidebarLeft
+                searchTerm={searchTerm}
+                onSearchChange={setSearchTerm}
+                activeLeague={activeLeague}
+                onLeagueSelect={(league) => {
+                  setActiveLeague(league);
+                  setActiveCountry('All');
+                  if (league) setActiveSport(league === 'NBA' ? 'Basketball' : 'Football');
+                  handleTabSelect('Sports');
+                }}
+                activeSport={activeSport}
+                onSportSelect={setActiveSport}
+                activeMainTab={activeMainTab}
+                onMainTabSelect={handleTabSelect}
+                onTabSelect={handleTabSelect}
+              />
+            )}
+
+            <section className="center-area">
+              {(activeMainTab === 'Sports' || activeMainTab === 'E-Sports') && (
+                <>
+                  <Banners onRGClick={() => {
+                    if (!token) { navigate('/login'); }
+                    else { setIsRGModalOpen(true); }
+                  }} />
+
+                  <SportsTabs
+                    activeSport={activeSport}
+                    onSportSelect={(sport) => {
+                      setActiveSport(sport);
+                      setActiveLeague(null);
+                      setActiveCountry('All');
+                    }}
+                    activeTimeFilter={activeTimeFilter}
+                    onTimeFilterSelect={setActiveTimeFilter}
+                    activeCountry={activeCountry}
+                    onCountrySelect={(country) => {
+                      setActiveCountry(country);
+                      setActiveLeague(null);
+                    }}
+                  />
+
+                  <MatchesList
+                    matches={displayMatches.slice(0, 6)}
+                    selections={selections}
+                    onOddsSelect={handleOddsSelect}
+                  />
+                </>
+              )}
+
+              {activeMainTab === 'In-Play' && <InPlay selections={selections} onOddsSelect={handleOddsSelect} />}
+              {activeMainTab === 'Casino' && <Casino />}
+              {activeMainTab === 'Live Casino' && <LiveCasino />}
+              {activeMainTab === 'Virtuals' && <Virtuals />}
+              {activeMainTab === 'Tournaments' && <Tournaments />}
+              {activeMainTab === 'Promotions' && <Promotions />}
+
+              <Footer onRGClick={() => {
+                if (!token) { navigate('/login'); }
                 else { setIsRGModalOpen(true); }
               }} />
+            </section>
 
-              <SportsTabs
-                activeSport={activeSport}
-                onSportSelect={(sport) => {
-                  setActiveSport(sport);
-                  setActiveLeague(null);
-                  setActiveCountry('All');
-                }}
-                activeTimeFilter={activeTimeFilter}
-                onTimeFilterSelect={setActiveTimeFilter}
-
-                // IMPORTANT: Pass these to your SportsTabs component so it can handle Country clicks!
-                activeCountry={activeCountry}
-                onCountrySelect={(country) => {
-                  setActiveCountry(country);
-                  setActiveLeague(null); // Clear league if they clicked a country
-                }}
-              />
-
-              <MatchesList
-                matches={displayMatches}
+            {(activeMainTab === 'Sports' || activeMainTab === 'In-Play') && (
+              <Betslip
                 selections={selections}
-                onOddsSelect={handleOddsSelect}
+                onSelectionRemove={handleSelectionRemove}
+                onPlaceBet={handlePlaceBet}
+                user={user}
+                userBets={userBets}
+                onLoginPrompt={() => navigate('/login')}
+                isMobileOpen={isBetslipMobileOpen}
+                onCloseMobile={() => setIsBetslipMobileOpen(false)}
               />
-            </>
-          )}
+            )}
+          </main>
+        } />
+      </Routes>
 
-          {activeMainTab === 'In-Play' && <InPlay selections={selections} onOddsSelect={handleOddsSelect} />}
-          {activeMainTab === 'Casino' && <Casino />}
-          {activeMainTab === 'Live Casino' && <LiveCasino />}
-          {activeMainTab === 'Virtuals' && <Virtuals />}
-          {activeMainTab === 'Tournaments' && <Tournaments />}
-          {activeMainTab === 'Promotions' && <Promotions />}
-
-          <Footer onRGClick={() => {
-            if (!token) { triggerAuthModal('login'); }
-            else { setIsRGModalOpen(true); }
-          }} />
-        </section>
-
-        <Betslip
-          selections={selections}
-          onSelectionRemove={handleSelectionRemove}
-          onPlaceBet={handlePlaceBet}
-          user={user}
-          userBets={userBets}
-          onLoginPrompt={() => triggerAuthModal('login')}
-        />
-      </main>
-
-      <AuthModal
-        isOpen={isAuthModalOpen}
-        onClose={() => setIsAuthModalOpen(false)}
-        onAuthSuccess={handleAuthSuccess}
-        initialMode={authModalMode}
-      />
       <RGModal
         isOpen={isRGModalOpen}
         onClose={() => setIsRGModalOpen(false)}
@@ -333,6 +424,28 @@ export default function App() {
         token={token}
         onUpdateSuccess={(updatedUser) => setUser((prev) => ({ ...prev, ...updatedUser }))}
       />
+
+      {/* Floating Betslip FAB (Mobile Only) */}
+      {(activeMainTab === 'Sports' || activeMainTab === 'In-Play') && (
+        <button 
+          className="nexus-mobile-betslip-fab"
+          onClick={() => setIsBetslipMobileOpen(true)}
+          aria-label="Open betslip"
+        >
+          <span>Betslip</span>
+          {selections.length > 0 && (
+            <span className="fab-counter">{selections.length}</span>
+          )}
+        </button>
+      )}
+
+      {/* Mobile Betslip Backdrop */}
+      {isBetslipMobileOpen && (
+        <div 
+          className="nexus-betslip-backdrop"
+          onClick={() => setIsBetslipMobileOpen(false)}
+        />
+      )}
     </div>
   );
 }

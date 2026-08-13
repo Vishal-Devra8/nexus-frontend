@@ -3,21 +3,126 @@ import { ChevronRight, ChevronLeft, Trophy } from 'lucide-react';
 
 // Custom Blue Globe Icon for INT, SOA, ASI, AFR, CAR
 const GlobeIcon = () => (
-  <svg viewBox="0 0 24 24" style={{ width: '16px', height: '16px', flexShrink: 0, fill: '#1d4ed8' }}>
+  <svg viewBox="0 0 24 24" style={{ width: '16px', height: '16px', flexShrink: 0, fill: 'var(--accent-cyan)' }}>
     <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
   </svg>
 );
 
+// Custom inline SVGs for sports with missing local assets
+const BoxingIcon = ({ className }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ width: '24px', height: '24px', display: 'block' }}>
+    <path d="M12 3c-4.4 0-8 3.6-8 8v4a3 3 0 0 0 3 3h3v2a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2h2a3 3 0 0 0 3-3v-4c0-4.4-3.6-8-8-8z" />
+    <path d="M8 12c.5-1.5 1.5-2 3-2" />
+  </svg>
+);
+
+const GamepadIcon = ({ className }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ width: '24px', height: '24px', display: 'block' }}>
+    <rect x="2" y="6" width="20" height="12" rx="3" />
+    <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01" />
+  </svg>
+);
+
+const FutsalIcon = ({ className }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" style={{ width: '24px', height: '24px', display: 'block' }}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+    <path d="M2 12h20" />
+  </svg>
+);
+
+const GaelicIcon = ({ className }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ width: '24px', height: '24px', display: 'block' }}>
+    <path d="M6 4v16M18 4v16M6 10h12M9 10v6a3 3 0 0 0 6 0v-6" />
+  </svg>
+);
+
+const HandballIcon = ({ className }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ width: '24px', height: '24px', display: 'block' }}>
+    <circle cx="18" cy="6" r="2" />
+    <path d="M6 12a3 3 0 0 1 3-3h3M4 16a4 4 0 0 1 4-4h6M8 20a5 5 0 0 1 5-5h5" />
+  </svg>
+);
+
+const HurlingIcon = ({ className }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ width: '24px', height: '24px', display: 'block' }}>
+    <path d="M5 19L17 7M15 5l4 4M4 20c.5-1.5 2-2.5 3.5-2M18 4a2 2 0 1 1 2 2 2 2 0 0 1-2-2Z" />
+  </svg>
+);
+
+const IceHockeyIcon = ({ className }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ width: '24px', height: '24px', display: 'block' }}>
+    <path d="M6 4v12l4 2h8" />
+    <rect x="14" y="6" width="6" height="4" rx="2" />
+  </svg>
+);
+
+const MmaIcon = ({ className }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ width: '24px', height: '24px', display: 'block' }}>
+    <path d="M12 2l7 3v7l-7 10-7-10V5l7-3z" />
+    <path d="M12 6v10" />
+  </svg>
+);
+
+const PadelIcon = ({ className }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ width: '24px', height: '24px', display: 'block' }}>
+    <circle cx="12" cy="9" r="6" />
+    <path d="M12 15v6M10 21h4M9 9h6M12 6v6" />
+  </svg>
+);
+
+const PesapalloIcon = ({ className }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ width: '24px', height: '24px', display: 'block' }}>
+    <path d="M18 6l-12 12M5 19l2-2" />
+    <circle cx="19" cy="3.5" r="1.5" />
+  </svg>
+);
+
+const RugbyIcon = ({ className }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ width: '24px', height: '24px', display: 'block' }}>
+    <path d="M12 2C6.5 6.5 6.5 17.5 12 22c5.5-4.5 5.5-15.5 0-20z" />
+    <path d="M8 12h8M10 9h4M10 15h4" />
+  </svg>
+);
+
+const SnookerIcon = ({ className }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ width: '24px', height: '24px', display: 'block' }}>
+    <circle cx="8" cy="8" r="3" />
+    <circle cx="16" cy="8" r="3" />
+    <circle cx="12" cy="15" r="3" />
+    <path d="M3 21l6-6" />
+  </svg>
+);
+
+const TableTennisIcon = ({ className }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ width: '24px', height: '24px', display: 'block' }}>
+    <circle cx="10" cy="10" r="6" />
+    <path d="M14 14l5 5M10 10h.01" />
+    <circle cx="18" cy="8" r="1.5" />
+  </svg>
+);
+
+const VolleyballIcon = ({ className }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ width: '24px', height: '24px', display: 'block' }}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M12 2a12 12 0 0 0-6.2 1.8M12 22a12 12 0 0 0 6.2-1.8M2.2 10a12 12 0 0 0 9.8 2M21.8 14a12 12 0 0 0-9.8-2" />
+  </svg>
+);
+
 const SportIcon = ({ src, alt }) => {
+  if (src && typeof src !== 'string') {
+    return React.cloneElement(src, { className: 'nexus-sport-tab-icon' });
+  }
   const [hasError, setHasError] = useState(false);
-  if (hasError) return <Trophy size={24} color="#ffffff" strokeWidth={1.5} />;
+  if (hasError) return <Trophy size={24} className="nexus-sport-tab-icon" color="currentColor" strokeWidth={1.5} />;
   return (
     <img
       src={src}
       alt={alt}
       onError={() => setHasError(true)}
       draggable="false"
-      style={{ width: '24px', height: '24px', filter: 'brightness(0) invert(1)', display: 'block' }}
+      className="nexus-sport-tab-icon"
+      style={{ width: '24px', height: '24px', display: 'block' }}
     />
   );
 };
@@ -27,8 +132,8 @@ export default function SportsTabs({
   onSportSelect,
   activeTimeFilter,
   onTimeFilterSelect,
-  activeCountry, // <--- ADDED PROP
-  onCountrySelect // <--- ADDED PROP
+  activeCountry,
+  onCountrySelect
 }) {
   const sportsScrollRef = useRef(null);
   const categoryScrollRef = useRef(null);
@@ -62,21 +167,21 @@ export default function SportsTabs({
     { id: 'Badminton', label: 'Badminton', icon: '/assets/discipline/45.svg' },
     { id: 'Baseball', label: 'Baseball', icon: '/assets/discipline/20.svg' },
     { id: 'Beach Volleyball', label: 'Beach Volley', icon: '/assets/discipline/46.svg' },
-    { id: 'Boxing', label: 'Boxing', icon: '/assets/discipline/24.svg' },
-    { id: 'E-Sports', label: 'eSports', icon: '/assets/discipline/154.svg' },
-    { id: 'Futsal', label: 'Futsal', icon: '/assets/discipline/29.svg' },
-    { id: 'Gaelic Football', label: 'Gaelic FB', icon: '/assets/discipline/135.svg' },
-    { id: 'Handball', label: 'Handball', icon: '/assets/discipline/16.svg' },
-    { id: 'Hurling', label: 'Hurling', icon: '/assets/discipline/136.svg' },
-    { id: 'Ice Hockey', label: 'Ice Hockey', icon: '/assets/discipline/4.svg' },
-    { id: 'MMA', label: 'MMA', icon: '/assets/discipline/117.svg' },
-    { id: 'Padel', label: 'Padel', icon: '/assets/discipline/201.svg' },
-    { id: 'Pesapallo', label: 'Pesapallo', icon: '/assets/discipline/44.svg' },
-    { id: 'Rugby League', label: 'Rugby League', icon: '/assets/discipline/12.svg' },
-    { id: 'Rugby Union', label: 'Rugby Union', icon: '/assets/discipline/11.svg' },
-    { id: 'Snooker', label: 'Snooker', icon: '/assets/discipline/19.svg' },
-    { id: 'Table Tennis', label: 'Table Tennis', icon: '/assets/discipline/30.svg' },
-    { id: 'Volleyball', label: 'Volleyball', icon: '/assets/discipline/23.svg' },
+    { id: 'Boxing', label: 'Boxing', icon: <BoxingIcon /> },
+    { id: 'E-Sports', label: 'eSports', icon: <GamepadIcon /> },
+    { id: 'Futsal', label: 'Futsal', icon: <FutsalIcon /> },
+    { id: 'Gaelic Football', label: 'Gaelic FB', icon: <GaelicIcon /> },
+    { id: 'Handball', label: 'Handball', icon: <HandballIcon /> },
+    { id: 'Hurling', label: 'Hurling', icon: <HurlingIcon /> },
+    { id: 'Ice Hockey', label: 'Ice Hockey', icon: <IceHockeyIcon /> },
+    { id: 'MMA', label: 'MMA', icon: <MmaIcon /> },
+    { id: 'Padel', label: 'Padel', icon: <PadelIcon /> },
+    { id: 'Pesapallo', label: 'Pesapallo', icon: <PesapalloIcon /> },
+    { id: 'Rugby League', label: 'Rugby League', icon: <RugbyIcon /> },
+    { id: 'Rugby Union', label: 'Rugby Union', icon: <RugbyIcon /> },
+    { id: 'Snooker', label: 'Snooker', icon: <SnookerIcon /> },
+    { id: 'Table Tennis', label: 'Table Tennis', icon: <TableTennisIcon /> },
+    { id: 'Volleyball', label: 'Volleyball', icon: <VolleyballIcon /> },
     { id: 'Beach Football', label: 'Beach FB', icon: '/assets/discipline/47.svg' }
   ];
 
@@ -231,18 +336,28 @@ export default function SportsTabs({
   };
 
   const arrowBtnStyle = {
-    width: '28px', height: '28px', borderRadius: '50%', backgroundColor: '#FF2925', border: '2px solid #ffffff',
-    display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', boxShadow: '0 2px 4px rgba(0,0,0,0.3)', pointerEvents: 'auto'
+    width: '28px',
+    height: '28px',
+    borderRadius: '50%',
+    backgroundColor: 'var(--bg-card)',
+    color: 'var(--text-main)',
+    border: '1px solid var(--glass-border)',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    cursor: 'pointer',
+    boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+    pointerEvents: 'auto'
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', width: '100%', overflow: 'hidden' }}>
+    <div className="nexus-sportstabs-container">
 
-      {/* SPORTS */}
-      <div style={{ position: 'relative', backgroundColor: '#ffffff', padding: '12px 0 16px 0' }}>
+      {/* 1. SPORTS ROW */}
+      <div className="nexus-sportstabs-row">
         {showSportsLeft && (
-          <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, display: 'flex', alignItems: 'center', paddingLeft: '8px', paddingRight: '8px', zIndex: 10, pointerEvents: 'none' }}>
-            <button onClick={() => scrollContainer(sportsScrollRef, 'left')} style={arrowBtnStyle}><ChevronLeft size={16} color="#ffffff" style={{ marginRight: '2px' }} /></button>
+          <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, display: 'flex', alignItems: 'center', paddingLeft: '8px', paddingRight: '16px', zIndex: 10, pointerEvents: 'none', background: 'linear-gradient(to right, var(--bg-base) 40%, transparent)' }}>
+            <button onClick={() => scrollContainer(sportsScrollRef, 'left')} className="nexus-carousel-btn nexus-carousel-btn-left" style={arrowBtnStyle}><ChevronLeft size={16} /></button>
           </div>
         )}
         <div
@@ -252,7 +367,8 @@ export default function SportsTabs({
           onMouseLeave={() => setIsDraggingSports(false)}
           onMouseUp={() => setIsDraggingSports(false)}
           onMouseMove={handleSportsMouseMove}
-          style={{ display: 'flex', gap: '6px', overflowX: 'auto', scrollbarWidth: 'none', msOverflowStyle: 'none', padding: '0 16px', cursor: isDraggingSports ? 'grabbing' : 'grab' }}
+          className="nexus-sportstabs-scroll"
+          style={{ cursor: isDraggingSports ? 'grabbing' : 'grab' }}
         >
           {sports.map((sport) => {
             const isActive = activeSport === sport.id;
@@ -263,32 +379,28 @@ export default function SportsTabs({
                   if (dragDistSports > 5) { e.preventDefault(); e.stopPropagation(); return; }
                   onSportSelect(sport.id);
                 }}
-                style={{
-                  display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px', minWidth: '72px', maxWidth: '72px', height: '72px', borderRadius: '6px',
-                  backgroundColor: isActive ? 'var(--emw--color-secondary)' : 'var(--emw--color-primary)', border: 'none', flexShrink: 0, transition: 'all 0.2s ease',
-                  boxShadow: isActive ? '0 4px 8px rgba(255,41,37,0.3)' : '0 2px 4px rgba(0,0,0,0.1)', cursor: 'pointer', transform: isActive ? 'translateY(-2px)' : 'none'
-                }}
-                onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.backgroundColor = 'var(--emw--color-primary-dark)'; }}
-                onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.backgroundColor = 'var(--emw--color-primary)'; }}
+                className={`nexus-sport-tab ${isActive ? 'active' : ''}`}
               >
-                <SportIcon src={sport.icon} alt={sport.label} />
-                <span style={{ fontSize: '9px', fontWeight: '700', color: '#ffffff', width: '90%', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', textAlign: 'center' }}>{sport.label}</span>
+                <div className="nexus-sport-tab-icon">
+                  <SportIcon src={sport.icon} alt={sport.label} />
+                </div>
+                <span className="nexus-sport-tab-label">{sport.label}</span>
               </button>
             );
           })}
         </div>
         {showSportsRight && (
-          <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, display: 'flex', alignItems: 'center', paddingRight: '8px', paddingLeft: '8px', zIndex: 10, pointerEvents: 'none' }}>
-            <button onClick={() => scrollContainer(sportsScrollRef, 'right')} style={arrowBtnStyle}><ChevronRight size={16} color="#ffffff" style={{ marginLeft: '2px' }} /></button>
+          <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, display: 'flex', alignItems: 'center', paddingRight: '8px', paddingLeft: '16px', zIndex: 10, pointerEvents: 'none', background: 'linear-gradient(to left, var(--bg-base) 40%, transparent)' }}>
+            <button onClick={() => scrollContainer(sportsScrollRef, 'right')} className="nexus-carousel-btn nexus-carousel-btn-right" style={arrowBtnStyle}><ChevronRight size={16} /></button>
           </div>
         )}
       </div>
 
-      {/* COUNTRIES */}
-      <div style={{ position: 'relative', backgroundColor: '#EAEAEA', borderTop: '1px solid var(--emw--color-gray-100)', borderBottom: '1px solid var(--emw--color-gray-100)' }}>
+      {/* 2. COUNTRIES ROW */}
+      <div className="nexus-countries-row">
         {showCatLeft && (
-          <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, display: 'flex', alignItems: 'center', paddingLeft: '8px', paddingRight: '8px', zIndex: 10, pointerEvents: 'none' }}>
-            <button onClick={() => scrollContainer(categoryScrollRef, 'left')} style={arrowBtnStyle}><ChevronLeft size={16} color="#ffffff" style={{ marginRight: '2px' }} /></button>
+          <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, display: 'flex', alignItems: 'center', paddingLeft: '8px', paddingRight: '16px', zIndex: 10, pointerEvents: 'none', background: 'linear-gradient(to right, var(--bg-card) 40%, transparent)' }}>
+            <button onClick={() => scrollContainer(categoryScrollRef, 'left')} className="nexus-carousel-btn nexus-carousel-btn-left" style={arrowBtnStyle}><ChevronLeft size={16} /></button>
           </div>
         )}
         <div
@@ -298,56 +410,46 @@ export default function SportsTabs({
           onMouseLeave={() => setIsDraggingCat(false)}
           onMouseUp={() => setIsDraggingCat(false)}
           onMouseMove={handleCatMouseMove}
-          style={{ display: 'flex', gap: '8px', overflowX: 'auto', scrollbarWidth: 'none', padding: '10px 16px', cursor: isDraggingCat ? 'grabbing' : 'grab' }}
+          className="nexus-countries-scroll"
+          style={{ cursor: isDraggingCat ? 'grabbing' : 'grab' }}
         >
           {categories.map((cat) => {
-            const isActive = activeCountry === cat.id; // Using the new prop from App.jsx!
+            const isActive = activeCountry === cat.id;
             return (
               <button
                 key={cat.id}
                 onClick={(e) => {
                   if (dragDistCat > 5) { e.preventDefault(); e.stopPropagation(); return; }
-                  onCountrySelect(cat.id); // Passing click back to App.jsx
+                  onCountrySelect(cat.id);
                 }}
-                style={{
-                  padding: '6px 16px', borderRadius: '20px', backgroundColor: isActive ? 'var(--emw--color-secondary)' : '#ffffff', color: isActive ? '#ffffff' : 'var(--emw--color-primary-dark)',
-                  fontSize: '11px', fontWeight: '900', display: 'flex', alignItems: 'center', gap: '6px', border: 'none', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', whiteSpace: 'nowrap', flexShrink: 0, transition: 'all 0.2s', cursor: 'pointer'
-                }}
-                onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.backgroundColor = 'var(--emw--color-gray-100)'; }}
-                onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.backgroundColor = '#ffffff'; }}
+                className={`nexus-country-tab ${isActive ? 'active' : ''}`}
               >
                 {cat.isGlobe && <GlobeIcon />}
-                {cat.flagImg && <img src={cat.flagImg} alt={cat.label} draggable="false" style={{ width: '16px', height: '16px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0, boxShadow: '0 1px 2px rgba(0,0,0,0.1)', border: '1px solid rgba(0,0,0,0.05)' }} />}
+                {cat.flagImg && <img src={cat.flagImg} alt={cat.label} draggable="false" style={{ width: '16px', height: '16px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} />}
                 {cat.label}
               </button>
             );
           })}
         </div>
         {showCatRight && (
-          <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, display: 'flex', alignItems: 'center', paddingRight: '8px', paddingLeft: '8px', zIndex: 10, pointerEvents: 'none' }}>
-            <button onClick={() => scrollContainer(categoryScrollRef, 'right')} style={arrowBtnStyle}><ChevronRight size={14} color="#ffffff" style={{ marginLeft: '1px' }} /></button>
+          <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, display: 'flex', alignItems: 'center', paddingRight: '8px', paddingLeft: '16px', zIndex: 10, pointerEvents: 'none', background: 'linear-gradient(to left, var(--bg-card) 40%, transparent)' }}>
+            <button onClick={() => scrollContainer(categoryScrollRef, 'right')} className="nexus-carousel-btn nexus-carousel-btn-right" style={arrowBtnStyle}><ChevronRight size={14} /></button>
           </div>
         )}
       </div>
 
-      {/* TIME STRIPS */}
-      <div style={{ display: 'flex', gap: '24px', backgroundColor: 'var(--emw--color-primary)', padding: '0 20px', overflowX: 'auto', scrollbarWidth: 'none' }}>
+      {/* 3. TIME STRIPS */}
+      <div className="nexus-time-strips">
         {timeFilters.map((tf) => {
           const isActive = activeTimeFilter === tf.id;
           return (
             <button
               key={tf.id}
               onClick={() => onTimeFilterSelect(tf.id)}
-              style={{
-                padding: '14px 0', backgroundColor: 'transparent', color: '#ffffff', fontSize: '11px', fontWeight: isActive ? '900' : '500',
-                borderBottom: isActive ? '3px solid var(--emw--color-secondary)' : '3px solid transparent', opacity: isActive ? 1 : 0.7,
-                whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: '4px', transition: 'all 0.2s', flexShrink: 0, cursor: 'pointer', borderTop: 'none', borderLeft: 'none', borderRight: 'none'
-              }}
-              onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.opacity = '1'; }}
-              onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.opacity = '0.7'; }}
+              className={`nexus-time-tab ${isActive ? 'active' : ''}`}
             >
               {tf.label}
-              {tf.isLive && <span style={{ width: '6px', height: '6px', backgroundColor: 'var(--emw--color-secondary)', borderRadius: '50%', display: 'inline-block' }} />}
+              {tf.isLive && <span className="nexus-live-dot" />}
             </button>
           );
         })}

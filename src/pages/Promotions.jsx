@@ -65,70 +65,53 @@ export default function Promotions() {
     const prevBanner = () => setBannerIdx((prev) => (prev - 1 + promoBanners.length) % promoBanners.length);
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', width: '100%', paddingBottom: '40px' }}>
+        <div className="nexus-promotions-container">
 
             {/* TOP PROMO BANNER CAROUSEL */}
-            <div style={{ position: 'relative', width: '100%', height: '220px', borderRadius: '12px', overflow: 'hidden', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}>
+            <div className="nexus-casino-carousel">
                 <img
                     src={promoBanners[bannerIdx]}
                     alt="Promotional Offer"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
-                <button onClick={prevBanner} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.5)', color: '#fff', borderRadius: '50%', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', border: 'none' }}>
+                <button onClick={prevBanner} className="nexus-casino-carousel-arrow left">
                     <ChevronLeft size={20} />
                 </button>
-                <button onClick={nextBanner} style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.5)', color: '#fff', borderRadius: '50%', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', border: 'none' }}>
+                <button onClick={nextBanner} className="nexus-casino-carousel-arrow right">
                     <ChevronRight size={20} />
                 </button>
             </div>
 
             {/* HEADER */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', borderBottom: '1px solid #e6e6e6', paddingBottom: '12px', marginTop: '10px' }}>
-                <div style={{ width: '40px', height: '40px', borderRadius: '50%', border: '2px solid var(--emw--color-primary, #031A9A)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--emw--color-primary, #031A9A)' }}>
+            <div className="nexus-promotions-header">
+                <div className="icon-wrapper">
                     <Gift size={20} />
                 </div>
-                <h1 style={{ fontSize: '18px', fontWeight: '900', color: 'var(--emw--color-primary, #031A9A)', margin: 0, textTransform: 'capitalize' }}>
+                <h1>
                     Promotions
                 </h1>
             </div>
 
             {/* PROMOTIONS GRID */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '20px' }}>
+            <div className="nexus-promotions-grid">
                 {promotionsList.map((promo) => (
                     <div
                         key={promo.id}
-                        style={{
-                            position: 'relative',
-                            borderRadius: '12px',
-                            overflow: 'hidden',
-                            boxShadow: '0 4px 10px rgba(0,0,0,0.1)',
-                            cursor: 'pointer',
-                            transition: 'transform 0.2s ease, boxShadow 0.2s ease'
-                        }}
-                        onMouseEnter={(e) => {
-                            e.currentTarget.style.transform = 'translateY(-4px)';
-                            e.currentTarget.style.boxShadow = '0 8px 16px rgba(0,0,0,0.2)';
-                        }}
-                        onMouseLeave={(e) => {
-                            e.currentTarget.style.transform = 'none';
-                            e.currentTarget.style.boxShadow = '0 4px 10px rgba(0,0,0,0.1)';
-                        }}
+                        className="nexus-promo-card"
                     >
                         <img
                             src={promo.img}
                             alt="Promo Graphic"
-                            style={{ width: '100%', height: 'auto', display: 'block' }}
                         />
 
                         {/* TERMS OVERLAY */}
-                        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, backgroundColor: 'rgba(0,0,0,0.75)', padding: '12px', display: 'flex', alignItems: 'center' }}>
-                            <p style={{ color: '#ffffff', fontSize: '11px', lineHeight: '1.4', margin: 0 }}>
+                        <div className="terms-overlay">
+                            <p>
                                 {promo.desc}
                             </p>
                         </div>
 
                         {/* INFO ICON */}
-                        <div style={{ position: 'absolute', top: '12px', right: '12px', backgroundColor: 'rgba(255,255,255,0.25)', backdropFilter: 'blur(4px)', width: '22px', height: '22px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(255,255,255,0.5)' }}>
+                        <div className="info-badge">
                             <Info size={14} color="#ffffff" />
                         </div>
                     </div>
