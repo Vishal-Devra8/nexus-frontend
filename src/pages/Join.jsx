@@ -30,7 +30,7 @@ export default function Join({ setIsAppLoading }) {
 
     try {
       // 1. Post to send-otp with username, email and context
-      await axios.post('http://localhost:5000/api/auth/send-otp', {
+      await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/auth/send-otp`, {
         email: email.trim().toLowerCase(),
         username: username.trim(),
         context: 'register'
@@ -62,7 +62,7 @@ export default function Join({ setIsAppLoading }) {
         otp: otp.trim()
       };
 
-      await axios.post('http://localhost:5000/api/auth/register', payload);
+      await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/auth/register`, payload);
 
       // Success redirect
       navigate('/login', {

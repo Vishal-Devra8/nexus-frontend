@@ -29,7 +29,7 @@ export default function ForgotPassword() {
     setIsLoading(true);
 
     try {
-      await axios.post('http://localhost:5000/api/auth/send-otp', {
+      await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/auth/send-otp`, {
         email: email.trim().toLowerCase(),
         context: 'reset'
       });
@@ -70,7 +70,7 @@ export default function ForgotPassword() {
     setIsLoading(true);
 
     try {
-      await axios.post('http://localhost:5000/api/auth/reset-password', {
+      await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/auth/reset-password`, {
         email: email.trim().toLowerCase(),
         otp: otp.trim(),
         newPassword

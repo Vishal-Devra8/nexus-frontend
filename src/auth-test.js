@@ -2,7 +2,7 @@ const axios = require('axios');
 const fs = require('fs');
 const path = require('path');
 
-const BASE_URL = 'http://localhost:5000';
+const BASE_URL = process.env.VITE_API_URL || 'http://localhost:5000';
 
 async function runTest() {
   try {
